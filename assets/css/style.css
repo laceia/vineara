@@ -985,3 +985,21 @@ html,body{overflow-x:hidden}
    overflow-x:clip guards overflow without creating a scroll box. */
 html,body{overflow-x:clip}
 .site-header{position:sticky;top:0;transform:none;visibility:visible;opacity:1}
+
+/* ===== v21: paired shape, Pinterest button, spacing (owner screenshots) =====
+   Day balcony used arch radius 120px/24px, night layer 24px — shape
+   changed with theme. Both layers + wrap now share one clip. */
+.inspire .paired-wrap{border-radius:120px 24px 120px 24px;overflow:hidden;display:block}
+.inspire img.paired-photo,.inspire img.paired-layer{border-radius:120px 24px 120px 24px}
+.article-hero .paired-wrap{border-radius:24px;overflow:hidden;display:block}
+.article-hero img.paired-photo,.article-hero img.paired-layer{border-radius:24px}
+.card .paired-wrap,.cat-card .paired-wrap{border-radius:inherit;overflow:hidden;display:block;height:100%}
+.card img.paired-photo,.card img.paired-layer,.cat-card img.paired-photo,.cat-card img.paired-layer{border-radius:inherit}
+/* Pinterest button: same premium green day and night (was yellow at night) */
+html[data-theme] .inspire a.btn{background:linear-gradient(180deg,#1d7a43,#145c31);color:#ffffff!important;box-shadow:0 8px 22px rgba(12,58,32,.28)}
+html[data-theme] .inspire a.btn:hover,html[data-theme] .inspire a.btn:focus-visible{background:linear-gradient(180deg,#238a4d,#176839);color:#ffffff!important}
+@media(max-width:700px){
+ .inspire{gap:22px}
+ .inspire p{margin:10px 0}
+ .section.alt:has(.inspire){padding:36px 0}
+}
