@@ -842,3 +842,23 @@ img.paired-layer{will-change:opacity}
 html.theme-animating .leaf-fall i,html.theme-animating body::after,
 html.theme-animating .sky-orb,html.theme-animating .hero img,
 html.theme-animating .lamp-glow i,html.theme-animating .photo-lamp-glow i{animation-play-state:running!important}
+
+/* ===== v16: premium minimal hero (owner: too much text) ===== */
+.hero-cinematic .hero-in{padding:104px 20px 92px}
+.hero-cinematic h1{font-size:clamp(2.6rem,5.4vw,4.2rem);margin:.22em 0 .26em;max-width:11em}
+.hero-cinematic .hero-sub{font-size:1.05rem;line-height:1.55;max-width:27em;margin:0}
+.hero-cinematic .seasonal-greeting{font-size:.98rem;margin:14px 0 0}
+.hero-ctas{gap:12px;margin-top:24px}
+.hero-cinematic .hero-copy .btn{padding:13px 24px;font-size:.96rem;border-radius:999px}
+.hero-foot{display:flex;align-items:center;gap:14px}
+.hero-caption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){
+ .hero-cinematic{min-height:82svh}
+ .hero-cinematic .hero-in{padding:92px 20px 78px}
+ .hero-cinematic .seasonal-greeting{display:none}
+ .hero-cinematic h1{font-size:clamp(2.15rem,10vw,2.75rem);line-height:1.08}
+ .hero-cinematic .hero-sub{font-size:.98rem;max-width:24em}
+ .hero-ctas{flex-direction:row;flex-wrap:wrap;align-items:center;margin-top:20px}
+ .hero-cinematic .hero-copy .btn{width:auto;padding:12px 20px;font-size:.92rem}
+ .hero-caption{font-size:.64rem;letter-spacing:.09em}
+}
