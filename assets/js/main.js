@@ -78,13 +78,23 @@ if(pod){
 if(!reduced){
   var layer=document.createElement('div');
   layer.className='leaf-fall';layer.setAttribute('aria-hidden','true');
-  for(var i=0;i<12;i++){
+  var tones=[['#7fbf5a','#3e7d2e'],['#a8c256','#5d8a2a'],['#d9a441','#9a6a1d'],['#5da85f','#2e6b34'],['#c97b3d','#8a4d1f']];
+  for(var i=0;i<14;i++){
     var leaf=document.createElement('i');
-    leaf.style.left=(4+Math.random()*92)+'vw';
-    leaf.style.animationDuration=(13+Math.random()*14)+'s';
-    leaf.style.animationDelay=(-Math.random()*18)+'s';
-    var size=9+Math.random()*9;
-    leaf.style.width=size+'px';leaf.style.height=size+'px';
+    var t=tones[i%tones.length];
+    leaf.innerHTML='<svg viewBox="0 0 40 56" aria-hidden="true"><defs><linearGradient id="lg'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+t[0]+'"/><stop offset="1" stop-color="'+t[1]+'"/></linearGradient></defs>'
+      +'<path d="M20 2 C34 12 38 28 30 42 C25 50 20 54 20 54 C20 54 15 50 10 42 C2 28 6 12 20 2Z" fill="url(#lg'+i+')"/>'
+      +'<path d="M20 6 L20 52" stroke="rgba(40,70,25,.55)" stroke-width="1.6" fill="none"/>'
+      +'<path d="M20 16 L30 11 M20 26 L32 20 M20 36 L30 31 M20 16 L10 11 M20 26 L8 20 M20 36 L10 31" stroke="rgba(40,70,25,.4)" stroke-width="1.1" fill="none"/></svg>';
+    leaf.style.left=(3+Math.random()*94)+'vw';
+    leaf.style.animationDuration=(15+Math.random()*16)+'s';
+    leaf.style.animationDelay=(-Math.random()*22)+'s';
+    var size=16+Math.random()*22;
+    leaf.style.width=size+'px';leaf.style.height=(size*1.4)+'px';
+    leaf.style.setProperty('--sway',(3+Math.random()*5)+'vw');
+    leaf.style.setProperty('--spin',(240+Math.random()*300)+'deg');
+    if(i%4===0)leaf.style.filter='blur(1.2px)';
+    leaf.style.opacity=(.55+Math.random()*.4).toFixed(2);
     layer.appendChild(leaf);
   }
   document.body.appendChild(layer);
@@ -200,10 +210,38 @@ var layer=document.createElement('div');
 layer.className='lamp-glow';layer.setAttribute('aria-hidden','true');
 /* positions matched to lanterns in garden-night.jpg: left path, right path,
    centre-left, centre-right, gazebo */
-[[27,72],[70,76],[43,58],[59,56],[51,42]].forEach(function(pos){
+[[33,71],[83,74],[41,55],[68,59],[56,34]].forEach(function(pos){
   var s=document.createElement('i');
   s.style.left=pos[0]+'%';s.style.top=pos[1]+'%';
   layer.appendChild(s);
 });
 hero.appendChild(layer);
+})();
+
+
+/* Per-photo lamp glow: lamps in photos light up at sunset/night.
+   Positions mapped to lamp locations in each photo (percent of frame). */
+(function(){
+var lamps={
+ 'indoor-plants.jpg':[[56,30,180]],
+ 'hero.jpg':[[69,28,180]],
+ 'balcony.jpg':[[58,13,80],[68,17,80],[76,22,80]],
+ 'garden-night.jpg':[[33,71,130],[83,74,130],[41,55,100],[68,59,100],[56,34,120]]
+};
+document.querySelectorAll('img').forEach(function(img){
+  var name=(img.getAttribute('src')||'').split('/').pop();
+  var spots=lamps[name]; if(!spots)return;
+  var host=img.parentElement; if(!host)return;
+  host.classList.add('lamp-host');
+  var layer=document.createElement('span');
+  layer.className='photo-lamp-glow';layer.setAttribute('aria-hidden','true');
+  spots.forEach(function(sp){
+    var g=document.createElement('i');
+    g.style.left=sp[0]+'%';g.style.top=sp[1]+'%';
+    g.style.width=sp[2]+'px';g.style.height=sp[2]+'px';
+    g.style.margin=(-sp[2]/2)+'px 0 0 '+(-sp[2]/2)+'px';
+    layer.appendChild(g);
+  });
+  host.appendChild(layer);
+});
 })();

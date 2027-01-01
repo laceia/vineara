@@ -326,3 +326,53 @@ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mod
 background:radial-gradient(180px 130px at 16% 82%,rgba(255,190,90,.34),transparent 70%),
 radial-gradient(180px 130px at 86% 78%,rgba(255,190,90,.28),transparent 70%)}
 @media(prefers-reduced-motion:reduce){.lamp-glow i{animation:none}}
+
+/* ===== v3 realism polish: clean logo, real leaves, photo lamp glow ===== */
+.logo-mark{width:42px;height:42px;overflow:visible}
+html[data-theme="dark"] .logo-mark path[stroke="#14532d"]{stroke:#f4ecd2}
+.brand{gap:12px}
+.brand.light .logo-mark{background:transparent;border-radius:0;padding:0}
+.brand.light .logo-mark path[stroke="#14532d"]{stroke:#f4ecd2}
+.site-header{box-shadow:0 6px 24px rgba(12,58,32,.08)}
+.header-actions{gap:8px}
+.theme-toggle,.sound-toggle,.nav-toggle{border-radius:999px;min-height:42px;align-items:center;justify-content:center}
+.nav-toggle{width:46px;padding:0;font-size:1.05rem}
+.card{border-radius:22px;box-shadow:0 10px 30px rgba(12,58,32,.10),0 2px 8px rgba(12,58,32,.06)}
+html[data-theme="dark"] .card{box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.card-body{padding:22px 22px 24px}
+.cat-card{border-radius:22px}
+h1,h2,h3{letter-spacing:.01em}
+body{font-size:16.5px}
+.section{padding:64px 0}
+.site-footer{padding-top:64px}
+/* realistic falling leaves (detailed SVG, flutter + sway + depth) */
+.leaf-fall i{background:none!important;border-radius:0;top:-8vh;opacity:.8;
+animation:leaf-fall-real linear infinite;will-change:transform}
+.leaf-fall i svg{width:100%;height:100%;display:block;
+filter:drop-shadow(0 3px 4px rgba(20,50,20,.35));
+animation:leaf-flutter 2.6s ease-in-out infinite alternate}
+html[data-theme="dark"] .leaf-fall i{opacity:.55}
+@keyframes leaf-fall-real{
+0%{transform:translate3d(0,-8vh,0) rotate(0deg)}
+25%{transform:translate3d(var(--sway,4vw),26vh,0) rotate(calc(var(--spin,320deg)*.3))}
+55%{transform:translate3d(calc(var(--sway,4vw)*-.7),58vh,0) rotate(calc(var(--spin,320deg)*.62))}
+80%{transform:translate3d(var(--sway,4vw),86vh,0) rotate(calc(var(--spin,320deg)*.85))}
+100%{transform:translate3d(0,112vh,0) rotate(var(--spin,320deg))}}
+@keyframes leaf-flutter{
+from{transform:rotateY(0deg) rotateX(8deg) scaleX(1)}
+50%{transform:rotateY(58deg) rotateX(-14deg) scaleX(.72)}
+to{transform:rotateY(-42deg) rotateX(18deg) scaleX(.88)}}
+/* photo lamp glow — lamps in photos switch on at sunset/night */
+.lamp-host{position:relative;overflow:hidden}
+.photo-lamp-glow{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.8s ease}
+html[data-phase="sunset"] .photo-lamp-glow{opacity:.75}
+html[data-phase="night"] .photo-lamp-glow{opacity:1}
+.photo-lamp-glow i{position:absolute;border-radius:50%;mix-blend-mode:screen;
+background:radial-gradient(circle,rgba(255,226,150,.95) 0%,rgba(255,190,85,.55) 34%,rgba(255,150,50,.22) 58%,transparent 72%);
+animation:lamp-flicker 3.6s ease-in-out infinite alternate}
+.photo-lamp-glow i:nth-child(2){animation-delay:.8s}
+.photo-lamp-glow i:nth-child(3){animation-delay:1.5s}
+/* window daylight dims to blue moonlight at night on indoor photos */
+html[data-phase="night"] .lamp-host::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+background:linear-gradient(100deg,rgba(60,90,180,.30),transparent 42%);mix-blend-mode:overlay}
+@media(prefers-reduced-motion:reduce){.leaf-fall{display:none}.photo-lamp-glow i{animation:none}}
