@@ -661,3 +661,70 @@ img.paired-layer,.lamp-glow,.photo-lamp-glow,body::after{transition:none!importa
 html.theme-animating body,html.theme-animating .site-header,html.theme-animating .site-footer,
 html.theme-animating .hero-cinematic,html.theme-animating main>section{transition:none!important}
 }
+
+/* ===== v11: whole-site colour melt (owner: colours snapped outside hero) =====
+   Register every theme colour variable as a real <color> so the browser can
+   interpolate the variables themselves over 4s. Every surface painted with
+   var(--…) — cards, article body, tools, inputs, buttons, borders, body
+   gradients — then melts together from one transition on <html>.
+   Browsers without @property get the universal colour-transition fallback
+   below (background/color/border only, no layout/paint-heavy properties). */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#f4f8e8}
+@property --paper{syntax:"<color>";inherits:true;initial-value:#fffdf4}
+@property --cream{syntax:"<color>";inherits:true;initial-value:#faf6ec}
+@property --card{syntax:"<color>";inherits:true;initial-value:#ffffff}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#1d2f24}
+@property --muted{syntax:"<color>";inherits:true;initial-value:#54665a}
+@property --line{syntax:"<color>";inherits:true;initial-value:#dce5c8}
+@property --header{syntax:"<color>";inherits:true;initial-value:rgba(255,253,244,.92)}
+@property --nav-bg{syntax:"<color>";inherits:true;initial-value:#fffdf4}
+@property --panel{syntax:"<color>";inherits:true;initial-value:rgba(10,46,26,.55)}
+@property --eyebrow{syntax:"<color>";inherits:true;initial-value:#7c6108}
+@property --btn-bg{syntax:"<color>";inherits:true;initial-value:#14532d}
+@property --btn-ink{syntax:"<color>";inherits:true;initial-value:#ffffff}
+@property --btn-hover{syntax:"<color>";inherits:true;initial-value:#0c3a20}
+@property --footer-bg{syntax:"<color>";inherits:true;initial-value:#0c3a20}
+@property --footer-ink{syntax:"<color>";inherits:true;initial-value:#dcead9}
+@property --glow{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --ray{syntax:"<color>";inherits:true;initial-value:rgba(255,236,160,.55)}
+@property --green{syntax:"<color>";inherits:true;initial-value:#14532d}
+@property --deep{syntax:"<color>";inherits:true;initial-value:#0c3a20}
+@property --leaf{syntax:"<color>";inherits:true;initial-value:#43a047}
+@property --gold{syntax:"<color>";inherits:true;initial-value:#c9a227}
+@property --gold-soft{syntax:"<color>";inherits:true;initial-value:#e6c85a}
+@property --hero-ink{syntax:"<color>";inherits:true;initial-value:#ffffff}
+@property --hero-sub{syntax:"<color>";inherits:true;initial-value:#f2f8e9}
+@property --phase-tint{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --phase-deep{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --news-1{syntax:"<color>";inherits:true;initial-value:#0c3a20}
+@property --news-2{syntax:"<color>";inherits:true;initial-value:#14532d}
+@property --news-3{syntax:"<color>";inherits:true;initial-value:#1d6a3a}
+:root{--news-1:#0c3a20;--news-2:#14532d;--news-3:#1d6a3a}
+html[data-theme="dark"]{--news-1:#04120a;--news-2:#0a2e1a;--news-3:#123d24}
+.newsletter{background:linear-gradient(140deg,var(--news-1),var(--news-2) 60%,var(--news-3))}
+/* The one variable transition that melts the whole site */
+html.theme-animating{transition:
+--bg 4s ease,--paper 4s ease,--cream 4s ease,--card 4s ease,--ink 4s ease,
+--muted 4s ease,--line 4s ease,--header 4s ease,--nav-bg 4s ease,--panel 4s ease,
+--eyebrow 4s ease,--btn-bg 4s ease,--btn-ink 4s ease,--btn-hover 4s ease,
+--footer-bg 4s ease,--footer-ink 4s ease,--glow 4s ease,--ray 4s ease,
+--green 4s ease,--deep 4s ease,--leaf 4s ease,--gold 4s ease,--gold-soft 4s ease,
+--hero-ink 4s ease,--hero-sub 4s ease,--phase-tint 4s ease,--phase-deep 4s ease,
+--news-1 4s ease,--news-2 4s ease,--news-3 4s ease}
+/* Fallback + hard-coded colours (headings, links, inputs): colour-only
+   transitions on every element while the theme is melting. This replaces
+   the v10 transition:none that made cards/text snap. */
+html.theme-animating *,html.theme-animating *::before,html.theme-animating *::after{
+transition:background-color 4s ease,color 4s ease,border-color 4s ease,
+outline-color 4s ease,text-decoration-color 4s ease,fill 4s ease,stroke 4s ease!important}
+/* Photo crossfade and lamp glow keep their slower 5s opacity melt */
+html.theme-animating img.paired-layer{transition:opacity 5s ease-in-out!important}
+html.theme-animating .lamp-glow,html.theme-animating .photo-lamp-glow,
+html.theme-animating body::after{transition:opacity 5s ease-in-out!important}
+html.theme-animating .hero-cinematic h1 em,html.theme-animating #hero-caption{
+transition:opacity 1.2s ease!important}
+@media(prefers-reduced-motion:reduce){
+html.theme-animating{transition:none}
+html.theme-animating *,html.theme-animating *::before,html.theme-animating *::after{
+transition:none!important}
+}
