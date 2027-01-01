@@ -272,17 +272,36 @@ if(actions&&AC){
   btn.className='sound-toggle';btn.type='button';
   btn.setAttribute('aria-pressed','false');
   btn.setAttribute('aria-label','Turn garden sounds on');
-  btn.title='Garden sounds: birds, breeze and water';
+  btn.title='Garden sounds: birds by day, crickets by night';
   btn.innerHTML='<svg class="st-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">'
     +'<path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5H4z" fill="currentColor"/>'
     +'<path class="st-wave" d="M15 9.2a4 4 0 0 1 0 5.6M17.4 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
     +'<path class="st-slash" d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
     +'</svg><span class="st-label st-full">Garden sounds</span><span class="st-label st-short">Sounds</span><span class="st-dot" aria-hidden="true"></span>';
   actions.insertBefore(btn,actions.firstChild);
-  var ctx=null,master=null,timers=[],nodes=[],playing=false;
+  var ctx=null,master=null,birdBus=null,cricketBus=null,windBus=null,timers=[],nodes=[],playing=false,modeObserver=null;
   function isNight(){
     var el=document.documentElement;
     return el.getAttribute('data-theme')==='dark'||el.getAttribute('data-phase')==='night';
+  }
+  /* Sound follows the garden phase, crossfading over the same 2s as
+     the visual melt: morning/afternoon birds, sunset blend, night
+     crickets with softer wind. Manual Day/Night toggle included,
+     because it changes data-phase. */
+  function modeWeights(){
+    var phase=document.documentElement.getAttribute('data-phase');
+    if(phase==='night')return{bird:0,cricket:1,wind:0.55};
+    if(phase==='sunset')return{bird:0.4,cricket:0.65,wind:0.8};
+    return{bird:1,cricket:0,wind:1};
+  }
+  function applyMode(instant){
+    if(!ctx||!birdBus)return;
+    var w=modeWeights(),t=ctx.currentTime,dur=instant?0.05:2;
+    [[birdBus,w.bird],[cricketBus,w.cricket],[windBus,w.wind]].forEach(function(pair){
+      pair[0].gain.cancelScheduledValues(t);
+      pair[0].gain.setValueAtTime(pair[0].gain.value,t);
+      pair[0].gain.linearRampToValueAtTime(pair[1],t+dur);
+    });
   }
   function noiseBuffer(){
     var len=ctx.sampleRate*4,buffer=ctx.createBuffer(1,len,ctx.sampleRate),d=buffer.getChannelData(0),last=0;
@@ -296,17 +315,17 @@ if(actions&&AC){
     var lfo=ctx.createOscillator(),lg=ctx.createGain();
     lfo.frequency.value=lfoHz;lg.gain.value=lfoDepth;
     lfo.connect(lg);lg.connect(g.gain);
-    src.connect(f);f.connect(g);g.connect(master);
+    src.connect(f);f.connect(g);g.connect(windBus);
     src.start();lfo.start();nodes.push(src,lfo);
   }
-  function panNode(){
-    if(ctx.createStereoPanner){var p=ctx.createStereoPanner();p.pan.value=Math.random()*1.4-0.7;p.connect(master);return p;}
-    return master;
+  function panNode(dest){
+    if(ctx.createStereoPanner){var p=ctx.createStereoPanner();p.pan.value=Math.random()*1.4-0.7;p.connect(dest);return p;}
+    return dest;
   }
   function birdPhrase(){
     if(!playing)return;
-    if(!isNight()){
-      var out=panNode(),notes=2+Math.floor(Math.random()*3),t=ctx.currentTime+0.05;
+    if(modeWeights().bird>0.02){
+      var out=panNode(birdBus),notes=2+Math.floor(Math.random()*3),t=ctx.currentTime+0.05;
       var base=2700+Math.random()*1100;
       for(var n=0;n<notes;n++){
         var dur=0.11+Math.random()*0.09,f0=base*(0.92+Math.random()*0.25);
@@ -326,8 +345,8 @@ if(actions&&AC){
   }
   function crickets(){
     if(!playing)return;
-    if(isNight()){
-      var out=panNode(),t=ctx.currentTime+0.05,pulses=7+Math.floor(Math.random()*6);
+    if(modeWeights().cricket>0.02){
+      var out=panNode(cricketBus),t=ctx.currentTime+0.05,pulses=7+Math.floor(Math.random()*6);
       var freq=4100+Math.random()*500;
       for(var i=0;i<pulses;i++){
         var osc=ctx.createOscillator(),g=ctx.createGain(),pt=t+i*0.075;
@@ -347,20 +366,28 @@ if(actions&&AC){
     var comp=ctx.createDynamicsCompressor();
     comp.threshold.value=-28;comp.ratio.value=4;
     master.connect(comp);comp.connect(ctx.destination);
+    birdBus=ctx.createGain();cricketBus=ctx.createGain();windBus=ctx.createGain();
+    birdBus.connect(master);cricketBus.connect(master);windBus.connect(master);
+    applyMode(true);
     master.gain.linearRampToValueAtTime(0.55,ctx.currentTime+1.6);
     var buffer=noiseBuffer();
     noiseLayer(buffer,1,'bandpass',520,0.45,0.030,0.05,0.013);   /* breeze */
     noiseLayer(buffer,1.7,'bandpass',3100,0.7,0.0045,0.11,0.0028); /* leaves rustle */
     noiseLayer(buffer,0.63,'bandpass',950,0.8,0.0075,0.07,0.0025); /* distant water */
     playing=true;
+    if(window.MutationObserver){
+      modeObserver=new MutationObserver(function(){applyMode(false);});
+      modeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-phase']});
+    }
     timers.push(setTimeout(birdPhrase,700));
     timers.push(setTimeout(crickets,1200));
   }
   function stop(){
     playing=false;
+    if(modeObserver){modeObserver.disconnect();modeObserver=null;}
     timers.forEach(clearTimeout);timers=[];
     if(ctx){
-      var c=ctx,m=master;ctx=null;master=null;nodes=[];
+      var c=ctx,m=master;ctx=null;master=null;birdBus=cricketBus=windBus=null;nodes=[];
       m.gain.cancelScheduledValues(c.currentTime);
       m.gain.setValueAtTime(m.gain.value,c.currentTime);
       m.gain.linearRampToValueAtTime(0,c.currentTime+0.55);
@@ -374,7 +401,7 @@ if(actions&&AC){
   });
   btn.addEventListener('click',function(){
     var on=btn.getAttribute('aria-pressed')==='true';
-    if(on){stop();btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Turn garden sounds on');btn.title='Garden sounds: birds, breeze and water';}
+    if(on){stop();btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Turn garden sounds on');btn.title='Garden sounds: birds by day, crickets by night';}
     else{start();btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Turn garden sounds off');btn.title='Garden sounds on — tap to stop';}
   });
 }
