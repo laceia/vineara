@@ -5,61 +5,132 @@ function dayPhase(){var p=autoPhase();return (p==='night'||p==='sunset')?'aftern
 function effective(){var m=null;try{m=sessionStorage.getItem('vineara-manual');}catch(e){}
   if(m==='night')return 'night';if(m==='day')return dayPhase();return autoPhase();}
 var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var firstApply=true;
-function fadeText(el,text){
-  if(!el||!text||el.textContent===text)return;
-  if(firstApply||reducedMotion){el.textContent=text;return;}
-  el.classList.add('text-fading');
-  setTimeout(function(){el.textContent=text;el.classList.remove('text-fading');},650);
+/* ---- v13 melt engine: interpolate every colour/opacity per frame ---- */
+var BASE={'--green':'#14532d','--deep':'#0c3a20','--leaf':'#43a047','--gold':'#c9a227','--gold-soft':'#e6c85a',
+'--bg':'#f4f8e8','--paper':'#fffdf4','--cream':'#faf6ec','--card':'#ffffff','--ink':'#1d2f24','--muted':'#54665a',
+'--line':'#dce5c8','--header':'rgba(255,253,244,.92)','--nav-bg':'#fffdf4','--hero-ink':'#ffffff','--hero-sub':'#f2f8e9',
+'--panel':'rgba(10,46,26,.55)','--eyebrow':'#7c6108','--btn-bg':'#14532d','--btn-ink':'#ffffff','--btn-hover':'#0c3a20',
+'--footer-bg':'#0c3a20','--footer-ink':'#dcead9','--glow':'rgba(255,190,70,0)','--ray':'rgba(255,236,160,.55)',
+'--phase-tint':'rgba(255,238,170,.2)','--phase-deep':'rgba(70,130,60,.1)','--news-1':'#0c3a20','--news-2':'#14532d','--news-3':'#1d6a3a',
+'--heading':'#0c3a20','--link':'#14532d','--nav-ink':'#0c3a20','--brand-ink':'#0c3a20','--tagline':'#54665a',
+'--toggle-ink':'#0c3a20','--toggle-glow':'rgba(255,190,70,0)','--gold-glow':'rgba(255,190,70,0)','--news-glow':'rgba(255,190,70,0)',
+'--tool-result':'rgba(20,83,45,.08)','--safe':'#1d7a3f','--unsafe':'#b3261e','--leaf-a':'#7bc47f','--leaf-b':'#2e7d32',
+'--scrim-a':'rgba(5,32,17,.72)','--scrim-b':'rgba(5,32,17,.48)','--scrim-c':'rgba(5,32,17,.05)','--scrim-d':'rgba(4,24,13,.78)',
+'--wash-a':'rgba(255,238,170,.2)','--wash-b':'rgba(70,130,60,.1)','--orb-1':'#fff8d6','--orb-2':'#ffe98a','--orb-glow':'rgba(255,232,150,.5)',
+'--shadow-c':'rgba(20,83,45,.14)'};
+var NUM={'--night-o':0,'--lamp-o':0,'--photo-lamp-o':0,'--firefly-o':0,'--logo-o':0,'--orb-o':1,'--leaf-o':.55,
+'--f-b':1.05,'--f-s':1.06,'--f-c':1.01,'--f-sepia':.07,'--f-hue':-3};
+var PAL={
+morning:{c:{'--bg':'#eef6e2','--paper':'#fffef6','--cream':'#f7f3df','--ray':'rgba(255,240,170,.65)'},n:{}},
+afternoon:{c:{'--bg':'#e8f3dc','--paper':'#fffdf2','--cream':'#f4efdc','--ray':'rgba(255,250,200,.55)',
+ '--phase-tint':'rgba(210,240,255,.14)','--phase-deep':'rgba(40,110,70,.08)','--wash-a':'rgba(210,240,255,.14)','--wash-b':'rgba(40,110,70,.08)',
+ '--orb-1':'#ffffff','--orb-2':'#fff3b0','--orb-glow':'rgba(255,246,180,.55)'},
+ n:{'--f-b':1.10,'--f-s':1.10,'--f-c':1.03,'--f-sepia':0,'--f-hue':0}},
+sunset:{c:{'--bg':'#f7e8cf','--paper':'#fdf3df','--cream':'#f9ead2','--card':'#fffaf0','--ink':'#33291c','--muted':'#6d5b43',
+ '--line':'#e8d3ac','--header':'rgba(253,243,223,.93)','--nav-bg':'#fdf3df','--eyebrow':'#8a5a10','--ray':'rgba(255,170,80,.55)',
+ '--glow':'rgba(255,140,60,.28)','--phase-tint':'rgba(255,150,60,.3)','--phase-deep':'rgba(120,50,20,.18)',
+ '--heading':'#3a2a14','--link':'#8a5a10','--nav-ink':'#3a2a14','--brand-ink':'#3a2a14','--tagline':'#8a5a10','--toggle-ink':'#8a5a10',
+ '--shadow-c':'rgba(150,90,30,.2)','--scrim-a':'rgba(43,22,4,.66)','--scrim-b':'rgba(43,22,4,.38)','--scrim-c':'rgba(43,22,4,.04)','--scrim-d':'rgba(30,14,2,.75)',
+ '--wash-a':'rgba(255,165,75,.3)','--wash-b':'rgba(110,45,12,.2)','--orb-1':'#fff1cf','--orb-2':'#ffb35c','--orb-glow':'rgba(255,150,70,.45)',
+ '--leaf-a':'#e6c85a','--leaf-b':'#b8860b'},
+ n:{'--night-o':.55,'--lamp-o':.35,'--photo-lamp-o':.45,'--f-b':1,'--f-s':1.15,'--f-c':1.04,'--f-sepia':.18,'--f-hue':-8}},
+night:{c:{'--bg':'#06180f','--paper':'#0a2417','--cream':'#0d2b1b','--card':'#102e1e','--ink':'#eef6e6','--muted':'#b9cdb4',
+ '--line':'#1f4630','--header':'rgba(6,24,15,.92)','--nav-bg':'#0a2417','--panel':'rgba(4,20,12,.62)','--eyebrow':'#e6c85a',
+ '--btn-bg':'#e6c85a','--btn-ink':'#231a00','--btn-hover':'#f2d67c','--footer-bg':'#04120a','--footer-ink':'#cfe3c8',
+ '--glow':'rgba(255,190,70,.5)','--ray':'rgba(255,236,160,0)','--phase-tint':'rgba(70,110,200,.26)','--phase-deep':'rgba(4,10,40,.34)',
+ '--news-1':'#04120a','--news-2':'#0a2e1a','--news-3':'#123d24','--heading':'#f4ecd2','--link':'#a8dba8','--nav-ink':'#eef6e6',
+ '--brand-ink':'#f4ecd2','--tagline':'#9fd3a8','--toggle-ink':'#ffe9a3','--toggle-glow':'rgba(255,190,70,.35)',
+ '--gold-glow':'rgba(255,190,70,.45)','--news-glow':'rgba(255,190,70,.16)','--tool-result':'rgba(230,200,90,.13)',
+ '--safe':'#9fe3b0','--unsafe':'#ffb3a7','--leaf-a':'#e6c85a','--leaf-b':'#8a6d12','--shadow-c':'rgba(0,0,0,.45)',
+ '--scrim-a':'rgba(2,14,24,.78)','--scrim-b':'rgba(2,20,26,.52)','--scrim-c':'rgba(2,14,24,.08)','--scrim-d':'rgba(1,10,16,.85)',
+ '--wash-a':'rgba(90,130,230,.22)','--wash-b':'rgba(2,8,36,.3)','--orb-1':'#ffffff','--orb-2':'#dbe7ff','--orb-glow':'rgba(170,195,255,.45)'},
+ n:{'--night-o':1,'--lamp-o':.6,'--photo-lamp-o':.62,'--firefly-o':1,'--logo-o':1,'--f-b':.84,'--f-s':.9,'--f-c':1.05,'--f-sepia':0,'--f-hue':8}}
+};
+function parseCol(s){if(s[0]==='#'){var h=s.slice(1);if(h.length===3)h=h.split('').map(function(x){return x+x;}).join('');
+ return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),1];}
+ var m=s.match(/[\d.]+/g).map(Number);return[m[0],m[1],m[2],m.length>3?m[3]:1];}
+function palette(phase){var c={},n={},k;for(k in BASE)c[k]=parseCol(BASE[k]);for(k in NUM)n[k]=NUM[k];
+ var p=PAL[phase];for(k in p.c)c[k]=parseCol(p.c[k]);for(k in p.n)n[k]=p.n[k];return{c:c,n:n};}
+var cur=null,rafId=null;
+function paint(state){
+ for(var k in state.c){var v=state.c[k];
+  root.style.setProperty(k,'rgba('+Math.round(v[0])+','+Math.round(v[1])+','+Math.round(v[2])+','+v[3].toFixed(3)+')');}
+ for(var k2 in state.n)root.style.setProperty(k2,state.n[k2].toFixed(4));
+ var s=state.c['--shadow-c'];
+ root.style.setProperty('--shadow','0 14px 36px rgba('+Math.round(s[0])+','+Math.round(s[1])+','+Math.round(s[2])+','+s[3].toFixed(3)+')');
 }
-/* Stack a night copy over each paired day photo for a slow crossfade */
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+/* text swaps fade out/in across the melt midpoint — never a hard swap */
+var textJobs=[];
+function queueText(el,text){if(el&&text&&el.textContent!==text)textJobs.push({el:el,text:text,done:false});}
+function meltTo(phase,instant){
+ var target=palette(phase);
+ if(instant||reducedMotion||!cur){cur=target;paint(cur);
+  textJobs.forEach(function(j){j.el.textContent=j.text;j.el.style.opacity='';});textJobs=[];return;}
+ var from=JSON.parse(JSON.stringify(cur)),start=null,DUR=5000;
+ root.classList.add('theme-animating');
+ if(rafId)cancelAnimationFrame(rafId);
+ function frame(ts){if(!start)start=ts;var t=Math.min(1,(ts-start)/DUR),e=ease(t),k,i;
+  for(k in target.c){cur.c[k]=from.c[k].map(function(v,i){return v+(target.c[k][i]-v)*e;});}
+  for(k in target.n){cur.n[k]=from.n[k]+(target.n[k]-from.n[k])*e;}
+  paint(cur);
+  var fade=1-Math.abs(2*t-1); /* 0 at ends? -> use dip: opacity lowest at midpoint */
+  var op=Math.abs(2*t-1);
+  textJobs.forEach(function(j){j.el.style.opacity=op.toFixed(3);
+   if(t>=.5&&!j.done){j.el.textContent=j.text;j.done=true;}});
+  if(t<1){rafId=requestAnimationFrame(frame);}
+  else{rafId=null;root.classList.remove('theme-animating');
+   textJobs.forEach(function(j){j.el.style.opacity='';});textJobs=[];}
+ }
+ rafId=requestAnimationFrame(frame);
+}
+/* Stack a night copy over each paired day photo */
 var smallScreen=window.innerWidth<900;
 function mobileSrc(u){return smallScreen?u.replace(/(garden-day|garden-night|balcony|balcony-night|indoor-plants|indoor-plants-night)\.webp/,'$1-m.webp'):u;}
 document.querySelectorAll('img[data-day][data-night]').forEach(function(img){
   img.setAttribute('src',mobileSrc(img.getAttribute('data-day')));
-  var wrap=document.createElement('span');
-  wrap.className='paired-wrap';
-  img.parentNode.insertBefore(wrap,img);
-  wrap.appendChild(img);
+  var wrap=document.createElement('span');wrap.className='paired-wrap';
+  img.parentNode.insertBefore(wrap,img);wrap.appendChild(img);
   var night=document.createElement('img');
   night.className=img.className+' paired-layer';
   night.setAttribute('src',mobileSrc(img.getAttribute('data-night')));
   night.setAttribute('alt','');night.setAttribute('aria-hidden','true');
   night.setAttribute('loading',img.getAttribute('loading')||'lazy');
-  night.setAttribute('decoding','async');
-  wrap.appendChild(night);
+  night.setAttribute('decoding','async');wrap.appendChild(night);
   if(night.decode){night.decode().catch(function(){});}
 });
-var lastPhase=null;
+/* Header logo crossfade clone (light mark fades in over day mark) */
+document.querySelectorAll('.site-header .brand img.logo-mark').forEach(function(img){
+  var wrap=document.createElement('span');wrap.className='logo-wrap';
+  img.parentNode.insertBefore(wrap,img);wrap.appendChild(img);
+  var clone=document.createElement('img');
+  clone.className='logo-mark logo-clone';clone.alt='';clone.setAttribute('aria-hidden','true');
+  clone.src=img.getAttribute('src').replace('logo-mark.png','logo-mark-light.png');
+  wrap.appendChild(clone);
+});
+var lastPhase=null,firstApply=true;
 function apply(phase){
   var changed=phase!==lastPhase;lastPhase=phase;
   root.setAttribute('data-phase',phase);
   root.setAttribute('data-theme',phase==='night'?'dark':'light');
   var dark=phase==='night';
-  /* Paired day/night photos: day = sunlight, lamp OFF; night = dark, lamp ON.
-     Sunset uses the night (lamp-on) version, like lamps coming on at dusk. */
-  /* Crossfade handled in CSS: night layer opacity follows data-phase.
-     Base img always shows the day photo underneath. */
-  var cap=document.querySelector('#hero-caption');
-  fadeText(cap,{morning:'The Garden Arch \u00B7 Morning Light',afternoon:'The Garden Arch \u00B7 Afternoon Sun',sunset:'The Garden Arch \u00B7 Golden Hour',night:'The Garden Arch \u00B7 Lanterns Lit'}[phase]);
-  var dots=document.querySelectorAll('.hero-dots i');var di={morning:0,afternoon:1,sunset:2,night:3}[phase];dots.forEach(function(d,i){d.classList.toggle('on',i===di);});
-  var em=document.querySelector('.hero-cinematic h1 em');
-  fadeText(em,(phase==='night'||phase==='sunset')?'by lamplight.':'in sunlight.');
+  queueText(document.querySelector('#hero-caption'),
+    {morning:'The Garden Arch \u00B7 Morning Light',afternoon:'The Garden Arch \u00B7 Afternoon Sun',sunset:'The Garden Arch \u00B7 Golden Hour',night:'The Garden Arch \u00B7 Lanterns Lit'}[phase]);
+  var dots=document.querySelectorAll('.hero-dots i');var di={morning:0,afternoon:1,sunset:2,night:3}[phase];
+  dots.forEach(function(d,i){d.classList.toggle('on',i===di);});
+  queueText(document.querySelector('.hero-cinematic h1 em'),
+    (phase==='night'||phase==='sunset')?'by lamplight.':'in sunlight.');
   document.querySelectorAll('.theme-toggle').forEach(function(b){
     b.setAttribute('aria-pressed',dark?'true':'false');
     b.setAttribute('aria-label',dark?'Switch to daylight garden':'Switch to night garden');
-    var icon=b.querySelector('.tt-icon'),text=b.querySelector('.tt-label');
-    if(icon)icon.textContent=dark?'\u2600\uFE0F':'\uD83C\uDF19';
-    if(text)text.textContent=dark?'Daylight':'Night garden';
+    queueText(b.querySelector('.tt-icon'),dark?'\u2600\uFE0F':'\uD83C\uDF19');
+    queueText(b.querySelector('.tt-label'),dark?'Daylight':'Night garden');
   });
-  if(changed&&!firstApply&&!reducedMotion){
-    root.classList.add('theme-animating');
-    clearTimeout(window.__vinearaThemeTimer);
-    window.__vinearaThemeTimer=setTimeout(function(){root.classList.remove('theme-animating');},5200);
-  }
+  meltTo(phase,firstApply||!changed);
   firstApply=false;
 }
 window.__vinearaApplyPhase=apply;
+window.__vinearaMelt={palette:palette,ease:ease};
 document.querySelectorAll('.theme-toggle').forEach(function(b){
   b.addEventListener('click',function(){
     var night=root.getAttribute('data-phase')==='night';

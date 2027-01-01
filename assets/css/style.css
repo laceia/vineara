@@ -760,3 +760,47 @@ transition:none!important}
  .reveal{transition:opacity .5s ease}
  .hero img{animation:none!important}
 }
+
+/* ===== v13: JS rAF melt — no step anywhere (owner: still stepped) =====
+   Root cause of stepping: apply() set data-phase/data-theme BEFORE adding
+   .theme-animating, so no transition was active at the change instant;
+   gradients, logo content swap, hard-coded colours and mobile
+   transition:none also snapped. Now JS interpolates every colour variable
+   per frame; CSS only paints from those variables. */
+html{transition:none!important}
+body,.site-header,.site-footer,.card,.tool-card,.newsletter,.toc,.btn,.hero-scrim{transition:none}
+html.theme-animating *,html.theme-animating *::before,html.theme-animating *::after{transition:none!important}
+html.theme-animating .hero-dots i{transition:width 2.5s ease,background-color 2.5s ease!important}
+img.paired-layer{opacity:var(--night-o,0)!important;transition:none!important}
+.lamp-glow{opacity:var(--lamp-o,0)!important;transition:none!important}
+.photo-lamp-glow{opacity:var(--photo-lamp-o,0)!important;transition:none!important}
+body::after{opacity:var(--firefly-o,0)!important;transition:none!important}
+html[data-theme="light"] body::after{content:""!important}
+.sky-orb{width:48px!important;height:48px!important;top:16px!important;right:16px!important;
+opacity:var(--orb-o,1);transition:none!important;
+background:radial-gradient(circle,var(--orb-1,#fff8d6),var(--orb-2,#ffe98a) 55%,transparent 72%)!important;
+box-shadow:0 0 44px 16px var(--orb-glow,rgba(255,232,150,.5))!important}
+h1,h2,h3{color:var(--heading,#0c3a20)}
+a{color:var(--link,#14532d)}
+.main-nav a{color:var(--nav-ink,#0c3a20)}
+.brand,.brand-text{color:var(--brand-ink,#0c3a20)}
+.brand-text small{color:var(--tagline,#54665a)}
+.theme-toggle{color:var(--toggle-ink,#0c3a20);box-shadow:0 0 18px var(--toggle-glow,transparent)}
+.hero{background-image:none!important}
+html[data-theme] .hero img{content:normal}
+.card{box-shadow:var(--shadow)}
+.btn-gold{box-shadow:0 0 20px var(--gold-glow,transparent)}
+.newsletter{box-shadow:0 0 46px var(--news-glow,transparent)}
+.tool-result{background:var(--tool-result,rgba(20,83,45,.08))}
+.pet-list .safe{color:var(--safe,#1d7a3f)}.pet-list .unsafe{color:var(--unsafe,#b3261e)}
+.leaf-fall i{background:linear-gradient(135deg,var(--leaf-a,#7bc47f),var(--leaf-b,#2e7d32));opacity:var(--leaf-o,.55)}
+.hero-scrim{background:linear-gradient(90deg,var(--scrim-a) 0%,var(--scrim-b) 45%,var(--scrim-c) 75%),linear-gradient(0deg,var(--scrim-d) 0%,transparent 42%)!important}
+@media(max-width:700px){.hero-scrim{background:linear-gradient(0deg,var(--scrim-d) 0%,var(--scrim-b) 52%,var(--scrim-c) 78%),linear-gradient(180deg,var(--scrim-b) 0%,transparent 30%)!important}}
+.card>a::after,.cat-card::after,.article-hero::after{background:linear-gradient(160deg,var(--wash-a),transparent 52%,var(--wash-b))!important;transition:none!important}
+html[data-phase] img:not(.paired-photo):not(.paired-layer):not(.logo-mark){
+filter:brightness(var(--f-b,1)) saturate(var(--f-s,1)) contrast(var(--f-c,1)) sepia(var(--f-sepia,0)) hue-rotate(calc(var(--f-hue,0)*1deg))}
+@media(max-width:900px){html[data-phase] img:not(.paired-photo):not(.paired-layer):not(.logo-mark){filter:none!important}}
+.logo-wrap{position:relative;display:inline-flex;flex:none}
+.logo-clone{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:var(--logo-o,0);pointer-events:none}
+html[data-theme] .site-header .brand img.logo-mark{content:normal!important;background:none!important;padding:0!important}
+.hero-cinematic h1 em,#hero-caption,.theme-toggle .tt-icon,.theme-toggle .tt-label{transition:none!important}
