@@ -120,7 +120,7 @@ if(!reduced){
   var layer=document.createElement('div');
   layer.className='leaf-fall';layer.setAttribute('aria-hidden','true');
   var tones=[['#7fbf5a','#3e7d2e'],['#a8c256','#5d8a2a'],['#d9a441','#9a6a1d'],['#5da85f','#2e6b34'],['#c97b3d','#8a4d1f']];
-  for(var i=0;i<14;i++){
+  for(var i=0;i<(window.innerWidth<700?7:14);i++){
     var leaf=document.createElement('i');
     var t=tones[i%tones.length];
     leaf.innerHTML='<svg viewBox="0 0 40 56" aria-hidden="true"><defs><linearGradient id="lg'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+t[0]+'"/><stop offset="1" stop-color="'+t[1]+'"/></linearGradient></defs>'
