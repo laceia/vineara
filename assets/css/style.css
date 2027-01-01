@@ -538,3 +538,32 @@ html[data-theme="dark"] .pet-list .safe{color:#9fe3b0}html[data-theme="dark"] .p
 .tool-callout-cta{margin-left:auto;font-weight:700;color:var(--btn-bg)}
 @media(max-width:900px){.tools-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.tools-grid{grid-template-columns:1fr}.tool-panel{padding:24px 20px}.ba-slider{aspect-ratio:4/3}}
+
+/* ===== v7: compact mobile footer + logo without white box ===== */
+/* Dark header/footer: cream-V version of the mark, no cream tile behind it */
+html[data-theme="dark"] .brand .logo-mark,.brand.light .logo-mark{background:none;border-radius:0;padding:0;content:url("../img/logo-mark-light.png")}
+.site-footer .brand{gap:10px}
+.site-footer .brand-text{color:#fff}
+@media(max-width:900px){
+ .site-footer{padding-top:40px}
+ .footer-grid{gap:26px 22px}
+ .site-footer h3{margin:0 0 12px}
+ .site-footer ul{margin:0}
+ .site-footer li{margin:8px 0}
+}
+@media(max-width:700px){
+ .site-footer{padding-top:32px;font-size:.92rem}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:22px 18px}
+ .footer-grid>*:first-child{grid-column:1/-1}
+ .footer-grid>*:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+ .footer-grid>*:last-child h3{width:100%;margin:0}
+ .footer-grid>*:last-child p{margin:0;flex:1 1 180px;line-height:1.5}
+ .footer-grid>*:last-child .btn{padding:10px 18px;font-size:.9rem;white-space:nowrap}
+ .site-footer .brand .logo-mark{height:36px}
+ .site-footer .brand-text{font-size:1.05rem}
+ .footer-grid>*:first-child p{margin:10px 0 0;line-height:1.55;max-width:34em}
+ .site-footer h3{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+ .site-footer li{margin:7px 0;line-height:1.35}
+ .site-footer a{font-size:.92rem}
+ .footer-base{margin-top:24px;padding-top:14px;padding-bottom:18px;font-size:.8rem;line-height:1.5}
+}
