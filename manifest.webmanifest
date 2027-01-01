@@ -1,0 +1,31 @@
+{
+  "name": "VINEARA \u2014 Bloom Daily",
+  "short_name": "VINEARA",
+  "description": "Premium gardening magazine: indoor plants, plant care, balcony and vegetable gardening, garden design and beginner tips.",
+  "id": "/vineara/",
+  "start_url": "/vineara/",
+  "scope": "/vineara/",
+  "display": "standalone",
+  "background_color": "#0d3b24",
+  "theme_color": "#0d3b24",
+  "icons": [
+    {
+      "src": "/vineara/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/vineara/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/vineara/assets/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

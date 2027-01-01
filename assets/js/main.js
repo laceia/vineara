@@ -591,3 +591,4 @@ if(ba){
   ba.addEventListener('input',setBA);setBA();
 }
 })();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/vineara/sw.js',{scope:'/vineara/'}).catch(()=>{})});}
