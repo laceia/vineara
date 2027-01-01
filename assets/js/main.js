@@ -164,8 +164,8 @@ function apply(phase){
   document.querySelectorAll('.theme-toggle').forEach(function(b){
     b.setAttribute('aria-pressed',dark?'true':'false');
     b.setAttribute('aria-label',dark?'Switch to daylight garden':'Switch to night garden');
-    queueText(b.querySelector('.tt-icon'),dark?'\u2600\uFE0F':'\uD83C\uDF19');
-    queueText(b.querySelector('.tt-label'),dark?'Daylight':'Night garden');
+    queueText(b.querySelector('.tt-icon'),dark?'\uD83C\uDF19':'\u2600\uFE0F');
+    queueText(b.querySelector('.tt-label'),dark?'Night garden':'Daylight');
   });
   meltTo(phase,firstApply||!changed);
   firstApply=false;
@@ -412,9 +412,10 @@ if(actions&&AC){
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var hero=document.querySelector('.hero');
 if(hero){
-  var orb=document.createElement('div');
-  orb.className='sky-orb';orb.setAttribute('aria-hidden','true');
-  hero.appendChild(orb);
+  var sky=document.createElement('div');
+  sky.className='sky';sky.setAttribute('aria-hidden','true');
+  sky.innerHTML='<span class="sun"></span><span class="moon"></span>';
+  hero.appendChild(sky);
   var copy=hero.querySelector('.hero-copy');
   if(copy){
     var sprout=document.createElement('div');

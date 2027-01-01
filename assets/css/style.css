@@ -1053,3 +1053,19 @@ html[data-theme] .inspire a.btn:hover,html[data-theme] .inspire a.btn:focus-visi
 @media(max-width:700px){
  .sound-toggle{width:38px;min-width:38px;height:38px;min-height:38px;padding:0}
 }
+
+/* ===== v25: sun & moon in the hero sky (owner: they belong in the sky) =====
+   Same top-right sky spot; day = sun, sunset = low warm sun + faint moon,
+   night = moon. Opacity/transform only, 2s crossfade with the melt. */
+.hero .sky{position:absolute;top:20px;right:22px;width:66px;height:66px;z-index:1;pointer-events:none}
+.hero .sky .sun,.hero .sky .moon{position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity 2s ease-in-out,transform 2s ease-in-out;will-change:opacity}
+.hero .sky .sun{background:radial-gradient(circle at 42% 40%,#fffdf2 0,#fff3b0 34%,#ffd95e 62%,#ffb52e 100%);box-shadow:0 0 34px 14px rgba(255,214,90,.55),0 0 90px 42px rgba(255,190,70,.28)}
+.hero .sky .moon{background:radial-gradient(circle at 38% 34%,#ffffff 0,#eef3ff 45%,#c9d6f2 78%,#a9bce0 100%);box-shadow:0 0 30px 12px rgba(190,210,255,.45),0 0 80px 36px rgba(150,180,255,.22),inset -12px -8px 0 rgba(120,145,205,.35)}
+.hero .sky .moon::after{content:"";position:absolute;top:18%;left:24%;width:16%;height:16%;border-radius:50%;background:rgba(150,170,215,.45);box-shadow:18px 14px 0 -2px rgba(150,170,215,.35),6px 26px 0 -4px rgba(150,170,215,.3)}
+html[data-phase="morning"] .hero .sky .sun,html[data-phase="afternoon"] .hero .sky .sun{opacity:1}
+html[data-phase="sunset"] .hero .sky .sun{opacity:1;transform:translateY(20px);background:radial-gradient(circle at 42% 40%,#fff6da 0,#ffd98a 36%,#ff9e45 68%,#f2762e 100%);box-shadow:0 0 38px 16px rgba(255,150,70,.55),0 0 100px 46px rgba(255,120,50,.3)}
+html[data-phase="sunset"] .hero .sky .moon{opacity:.35}
+html[data-phase="night"] .hero .sky .moon{opacity:1}
+.hero .sky-orb{display:none!important}
+@media(max-width:700px){.hero .sky{top:14px;right:14px;width:50px;height:50px}}
+@media(prefers-reduced-motion:reduce){.hero .sky .sun,.hero .sky .moon{transition:none}}
