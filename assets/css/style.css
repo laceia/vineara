@@ -1042,3 +1042,14 @@ html[data-theme] .inspire a.btn:hover,html[data-theme] .inspire a.btn:focus-visi
  .theme-toggle,.nav-toggle{width:38px;min-width:38px;height:38px;min-height:38px}
  .header-actions{gap:6px}
 }
+
+/* ===== v24: icon-only Sounds button (owner: no text label) =====
+   Round, same size as theme/menu buttons; speaker slash = off,
+   waves + green fill + dot = on; aria-label/title retained in JS. */
+.sound-toggle{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;gap:0;border-radius:50%;justify-content:center;position:relative}
+.sound-toggle .st-label{display:none}
+.sound-toggle .st-icon{width:18px;height:18px}
+.sound-toggle .st-dot{position:absolute;top:5px;right:5px}
+@media(max-width:700px){
+ .sound-toggle{width:38px;min-width:38px;height:38px;min-height:38px;padding:0}
+}
