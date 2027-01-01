@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rifat2654.github.io/vineara/sitemap.xml
