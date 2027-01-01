@@ -387,3 +387,60 @@ html[data-theme="dark"] .brand-text small{color:#9fd3a8}
 .brand.light .brand-text{color:#fff}
 .brand.light .brand-text small{color:#bfe3c6}
 @media(max-width:640px){.logo-mark{width:38px;height:38px}.brand-text{font-size:1.08rem}.brand-text small{font-size:.6rem}.brand-text small::before,.brand-text small::after{width:11px}}
+
+/* ===== v4 mobile/desktop premium fix (owner screenshots 2027-01-01) ===== */
+/* 1. Sky orb: small, top corner, behind content, never covers text/buttons */
+.sky-orb{width:46px!important;height:46px!important;top:16px!important;right:16px!important;z-index:0!important;opacity:.9}
+html[data-phase="sunset"] .sky-orb{width:52px!important;height:52px!important;top:16px!important;right:16px!important;box-shadow:0 0 44px 18px rgba(255,150,70,.45)}
+html[data-phase="morning"] .sky-orb{box-shadow:0 0 40px 16px rgba(255,232,150,.5)}
+html[data-phase="afternoon"] .sky-orb{top:14px!important;box-shadow:0 0 46px 18px rgba(255,246,180,.55)}
+html[data-phase="night"] .sky-orb{width:40px!important;height:40px!important;box-shadow:0 0 34px 12px rgba(170,195,255,.45),inset -8px -5px 0 rgba(120,145,205,.45)}
+.hero-in{position:relative;z-index:2}
+.lamp-glow{z-index:0}
+/* 2. Buttons: dark text on gold/cream in BOTH themes (beat dark-theme link colour) */
+a.btn,button.btn,.btn{color:var(--btn-ink)}
+a.btn-gold,button.btn-gold,.btn-gold{background:linear-gradient(180deg,#e8c85c,#d9b23a);color:#2a1e00!important}
+a.btn-gold:hover,a.btn-gold:focus-visible,.btn-gold:hover,.btn-gold:focus-visible{background:linear-gradient(180deg,#f2d67c,#e2bd45);color:#2a1e00!important}
+a.btn-light,.btn-light{background:#fffdf4;color:#0c3a20!important}
+a.btn-light:hover,a.btn-light:focus-visible,.btn-light:hover,.btn-light:focus-visible{background:#ffffff;color:#0c3a20!important}
+html[data-theme="dark"] a.btn:not(.btn-gold):not(.btn-light){color:#231a00}
+.btn{box-shadow:0 6px 18px rgba(0,0,0,.18);text-align:center}
+/* 5. Header/nav: hamburger earlier so desktop-mode phones never cramp-wrap */
+.header-in{flex-wrap:nowrap}
+.main-nav{flex-wrap:nowrap;white-space:nowrap}
+@media(max-width:1120px){
+.main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--nav-bg);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line);white-space:normal;box-shadow:0 18px 30px rgba(12,58,32,.14)}
+.main-nav.open{display:flex}
+.nav-toggle{display:block}
+}
+@media(min-width:1121px){.main-nav{gap:18px;font-size:.9rem}}
+/* 6. Lamp glow softer, esp. balcony string lights */
+html[data-phase="sunset"] .photo-lamp-glow{opacity:.45}
+html[data-phase="night"] .photo-lamp-glow{opacity:.62}
+.photo-lamp-glow i{background:radial-gradient(circle,rgba(255,226,150,.8) 0%,rgba(255,190,85,.38) 34%,rgba(255,150,50,.14) 58%,transparent 72%)}
+html[data-phase="sunset"] .lamp-glow{opacity:.35}
+html[data-phase="night"] .lamp-glow{opacity:.6}
+/* 4+7. Compact premium hero + mobile polish */
+.hero-copy{border-radius:24px}
+.hero h1{letter-spacing:.005em}
+@media(max-width:900px){
+.hero-in{padding:34px 16px 40px;gap:24px}
+.hero-copy{padding:24px 20px 20px}
+.hero h1{font-size:clamp(1.9rem,8.2vw,2.5rem);line-height:1.12}
+.hero p{font-size:1rem;line-height:1.6}
+.seasonal-greeting{font-size:.9rem!important}
+.hero-copy .btn{display:block;width:100%;padding:14px 18px;margin:10px 0 0}
+.sprout{width:54px;height:62px;margin-top:8px}
+.hero img{aspect-ratio:4/2.9;border-radius:120px 120px 20px 20px}
+.section{padding:44px 0}
+.wrap{padding:0 16px}
+.header-in{padding-top:10px;padding-bottom:10px;gap:10px}
+.card{border-radius:20px}
+.card-body{padding:18px}
+}
+@media(max-width:420px){
+.brand-text{font-size:1rem}
+.logo-mark{width:36px;height:36px}
+.theme-toggle,.sound-toggle{padding:8px 10px;min-height:40px}
+.nav-toggle{width:42px;min-height:40px}
+}
