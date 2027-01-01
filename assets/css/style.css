@@ -461,3 +461,80 @@ html[data-theme="light"] body::after{content:none!important}
 /* Paired day/night photos carry their own light — no phase filter darkening */
 html[data-phase] img.paired-photo{filter:none;transition:opacity .6s ease}
 html[data-phase="sunset"] img.paired-photo{filter:sepia(.12) saturate(1.08)}
+
+/* ===== v5: cinematic hero (more premium than demo) + Garden Tools ===== */
+.hero-cinematic{min-height:min(92svh,860px);display:flex;flex-direction:column;justify-content:flex-end;background:#0c3a20}
+.hero-cinematic .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;border:0;border-radius:0;box-shadow:none;animation:heroZoom 34s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-1.5%)}}
+.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,32,17,.72) 0%,rgba(5,32,17,.48) 42%,rgba(5,32,17,.05) 72%),linear-gradient(0deg,rgba(4,24,13,.78) 0%,rgba(4,24,13,0) 38%),linear-gradient(180deg,rgba(4,24,13,.28) 0%,rgba(4,24,13,0) 26%)}
+html[data-phase="night"] .hero-scrim{background:linear-gradient(90deg,rgba(2,14,24,.78) 0%,rgba(2,20,26,.52) 45%,rgba(2,14,24,.08) 75%),linear-gradient(0deg,rgba(1,10,16,.85) 0%,rgba(1,10,16,0) 42%)}
+html[data-phase="sunset"] .hero-scrim{background:linear-gradient(90deg,rgba(43,22,4,.66) 0%,rgba(43,22,4,.38) 45%,rgba(43,22,4,.04) 75%),linear-gradient(0deg,rgba(30,14,2,.75) 0%,rgba(30,14,2,0) 40%)}
+.hero-cinematic .hero-in{position:relative;z-index:3;display:block;width:100%;padding:120px 20px 108px}
+.hero-cinematic .hero-copy{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0;max-width:640px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(255,253,244,.16);border:1px solid rgba(255,253,244,.45);color:#fffdf4;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.hero-cinematic .seasonal-greeting{color:#f2d67c;font-style:italic;font-family:'Playfair Display',serif;font-size:1.05rem;margin:20px 0 0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hero-cinematic h1{font-size:clamp(2.7rem,6.2vw,4.9rem);line-height:1.04;font-weight:600;margin:.28em 0 .32em;text-shadow:0 4px 34px rgba(0,0,0,.55)}
+.hero-cinematic h1 em{font-style:italic;color:#ffe9a8}
+.hero-cinematic .hero-sub{font-size:1.13rem;line-height:1.65;color:#f6fbef;max-width:32em;text-shadow:0 2px 16px rgba(0,0,0,.65)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-cinematic .hero-copy .btn{display:inline-block;width:auto;margin:0;padding:16px 30px;font-size:1rem}
+.btn-hero{background:linear-gradient(180deg,#1d7a3f,#0f5a2b)!important;color:#fff!important;box-shadow:0 14px 34px rgba(4,40,18,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-hero:hover,.btn-hero:focus-visible{background:linear-gradient(180deg,#23934c,#126b33)!important;color:#fff!important}
+.btn-glass{background:rgba(255,253,244,.14)!important;color:#fffdf4!important;border:1px solid rgba(255,253,244,.65);backdrop-filter:blur(8px)}
+.btn-glass:hover,.btn-glass:focus-visible{background:rgba(255,253,244,.28)!important;color:#fff!important}
+.hero-foot{position:absolute;z-index:3;left:0;right:0;bottom:26px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,56px);pointer-events:none}
+.hero-dots{display:flex;gap:7px}.hero-dots i{width:26px;height:3px;border-radius:99px;background:rgba(255,255,255,.45)}.hero-dots i.on{background:#fff;width:40px}
+.hero-caption{color:rgba(255,253,244,.92);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.scroll-ind{position:absolute;z-index:3;left:50%;bottom:58px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.75);border-radius:99px}
+.scroll-ind span{position:absolute;left:50%;top:8px;width:5px;height:9px;margin-left:-2.5px;border-radius:99px;background:#fff;animation:scrollDot 2.1s ease-in-out infinite}
+@keyframes scrollDot{0%{transform:translateY(0);opacity:1}65%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
+.hero-cinematic .sky-orb{z-index:2}
+.hero-cinematic .sprout{display:none}
+@media(max-width:700px){
+ .hero-cinematic{min-height:88svh}
+ .hero-cinematic .hero-in{padding:88px 20px 104px}
+ .hero-cinematic h1{font-size:clamp(2.45rem,11vw,3.2rem)}
+ .hero-cinematic .hero-sub{font-size:1.02rem}
+ .hero-ctas{flex-direction:column;align-items:stretch}
+ .hero-cinematic .hero-copy .btn{text-align:center;padding:15px 22px}
+ .hero-caption{font-size:.68rem;letter-spacing:.1em;text-align:right}
+ .hero-dots i{width:16px}.hero-dots i.on{width:26px}
+ .scroll-ind{display:none}
+ .hero-scrim{background:linear-gradient(0deg,rgba(4,24,13,.86) 0%,rgba(4,24,13,.42) 52%,rgba(4,24,13,.08) 78%),linear-gradient(180deg,rgba(4,24,13,.3) 0%,rgba(4,24,13,0) 30%)}
+}
+@media(prefers-reduced-motion:reduce){.hero-cinematic .hero-bg,.scroll-ind span{animation:none}}
+
+/* Garden Tools */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tool-card{display:block;background:var(--card,#fffdf4);border:1px solid var(--line);border-radius:22px;padding:26px 24px;box-shadow:var(--shadow);transition:transform .35s ease,box-shadow .35s ease;color:inherit}
+.tool-card:hover{transform:translateY(-4px);text-decoration:none}
+.tool-card h3{margin:.5em 0 .35em}.tool-card p{margin:0;opacity:.85}
+.tool-ico{font-size:1.9rem;line-height:1}
+.tools-wrap{display:grid;gap:26px;padding:34px 20px 70px}
+.tool-panel{background:var(--card,#fffdf4);border:1px solid var(--line);border-radius:26px;padding:32px 30px;box-shadow:var(--shadow);scroll-margin-top:110px}
+.tool-panel h2{margin:.3em 0 .4em}
+.tool-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;align-items:end;margin-top:18px}
+.tool-form label{display:grid;gap:8px;font-weight:600;font-size:.95rem}
+.tool-form select,.tool-form input{padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg,#fffdf4);color:inherit;font:inherit;width:100%}
+.tool-form .btn{padding:14px 22px}
+.tool-result{margin:20px 0 0;padding:16px 18px;border-radius:16px;background:rgba(20,83,45,.09);font-size:1.02rem;display:none}
+.tool-result.show{display:block}
+html[data-theme="dark"] .tool-result{background:rgba(230,200,90,.13)}
+.pet-list{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pet-list li{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.pet-list .tag{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:700}
+.pet-list .safe{background:rgba(29,122,63,.16);color:#0f5a2b}
+.pet-list .unsafe{background:rgba(180,50,40,.14);color:#9c2b20}
+html[data-theme="dark"] .pet-list .safe{color:#9fe3b0}html[data-theme="dark"] .pet-list .unsafe{color:#ffb3a7}
+.ba-slider{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/10;box-shadow:var(--shadow);margin-top:18px}
+.ba-slider>img,.ba-night img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-night{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba-slider input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-slider::after{content:"";position:absolute;top:0;bottom:0;left:var(--ba,50%);width:3px;background:#fff;box-shadow:0 0 16px rgba(0,0,0,.55);pointer-events:none}
+.ba-label{position:absolute;top:16px;z-index:2;padding:6px 14px;border-radius:99px;background:rgba(4,24,13,.62);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.ba-day{left:16px}.ba-night-label{right:16px}
+.tool-callout{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:linear-gradient(120deg,rgba(20,83,45,.12),rgba(230,200,90,.16));border:1px solid var(--line);border-radius:22px;padding:24px 26px;color:inherit}
+.tool-callout:hover{text-decoration:none;transform:translateY(-2px)}
+.tool-callout-cta{margin-left:auto;font-weight:700;color:var(--btn-bg)}
+@media(max-width:900px){.tools-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tools-grid{grid-template-columns:1fr}.tool-panel{padding:24px 20px}.ba-slider{aspect-ratio:4/3}}

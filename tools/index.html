@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var h=new Date().getHours();var p=h>=5&&h<11?'morning':h>=11&&h<17?'afternoon':h>=17&&h<20?'sunset':'night';try{var m=sessionStorage.getItem('vineara-manual');if(m==='night')p='night';else if(m==='day'&&(p==='night'||p==='sunset'))p='afternoon';}catch(e){}var d=document.documentElement;d.setAttribute('data-phase',p);d.setAttribute('data-theme',p==='night'?'dark':'light');})();</script>
+<title>Free Garden Tools — Water Reminder, Season Calendar & More | VINEARA</title>
+<meta name="description" content="Free Vineara garden tools: water reminder, season planting calendar, garden budget calculator, pet-safe plant finder, sun tracker and a day/night garden slider.">
+<link rel="canonical" href="https://laceia.github.io/vineara/tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VINEARA">
+<meta property="og:title" content="Free Garden Tools | VINEARA">
+<meta property="og:description" content="Free Vineara garden tools: water reminder, season planting calendar, garden budget calculator, pet-safe plant finder, sun tracker and a day/night garden slider.">
+<meta property="og:url" content="https://laceia.github.io/vineara/tools/">
+<meta property="og:image" content="https://laceia.github.io/vineara/assets/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20270101f">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-in">
+<a class="brand" href="../index.html" aria-label="Vineara home"><img class="logo-mark" src="../assets/img/logo-mark.png" alt="" width="199" height="189"><span class="brand-text">VINEARA<small>Bloom Daily</small></span></a>
+<div class="header-actions"><button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to night garden"><span class="tt-icon" aria-hidden="true">🌙</span><span class="tt-label">Night garden</span></button><button class="nav-toggle" aria-expanded="false" aria-label="Open menu">☰</button></div>
+<nav class="main-nav" aria-label="Main navigation"><a href="../categories/indoor-plants/">Indoor Plants</a><a href="../categories/plant-care/">Plant Care</a><a href="../categories/balcony-gardening/">Balcony Gardening</a><a href="../categories/vegetable-gardening/">Vegetable Gardening</a><a href="../categories/garden-design/">Garden Design</a><a href="../categories/beginner-gardening/">Beginner Gardening</a><a href="../categories/gardening-tips/">Gardening Tips</a><a href="../tools/">Tools</a><a href="../about/">About</a></nav>
+</div></header>
+<main>
+<section class="page-hero"><div class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Garden Tools</nav>
+<span class="eyebrow">Free · No sign-up</span>
+<h1>Garden Tools</h1><p>Small, honest helpers for real gardens. Results are general guidance and estimates — always check your plant, soil and local climate.</p></div></section>
+<div class="wrap tools-wrap">
+
+<section class="tool-panel" id="water"><span class="tool-ico" aria-hidden="true">💧</span><h2>Water Reminder</h2>
+<p>Tell us the plant, pot and season — we will suggest a watering interval and your next watering date. Always check the soil first: if it is still moist, wait.</p>
+<form class="tool-form" id="water-form">
+<label>Plant type<select id="w-plant"><option value="14">Succulent / cactus</option><option value="14">Snake plant</option><option value="7" selected>Pothos / monstera / philodendron</option><option value="4">Flowering houseplant</option><option value="3">Fern</option><option value="2">Herbs in pots</option></select></label>
+<label>Pot size<select id="w-pot"><option value="0.8">Small (under 15 cm)</option><option value="1" selected>Medium (15–25 cm)</option><option value="1.3">Large (over 25 cm)</option></select></label>
+<label>Season<select id="w-season"><option value="1">Spring</option><option value="0.8">Summer</option><option value="1">Autumn</option><option value="1.4">Winter</option></select></label>
+<button class="btn" type="submit">Calculate next watering</button></form>
+<p class="tool-result" id="water-result" role="status"></p></section>
+
+<section class="tool-panel" id="season"><span class="tool-ico" aria-hidden="true">🌱</span><h2>Season Calendar</h2>
+<p>General temperate-climate guidance. Your local frost dates matter more than any calendar — check them before sowing outdoors.</p>
+<form class="tool-form" id="season-form">
+<label>Hemisphere<select id="s-hemi"><option value="0">Northern (USA, UK, Canada, Europe)</option><option value="6">Southern (Australia, New Zealand, South Africa)</option></select></label>
+<label>Month<select id="s-month"></select></label>
+<button class="btn" type="submit">Show what to plant</button></form>
+<p class="tool-result" id="season-result" role="status"></p></section>
+
+<section class="tool-panel" id="budget"><span class="tool-ico" aria-hidden="true">🧮</span><h2>Garden Budget Calculator</h2>
+<p>A rough materials-only estimate in US dollars. Labour, tools and local prices vary widely — this is a planning guide, not a quote.</p>
+<form class="tool-form" id="budget-form">
+<label>Garden area (square feet)<input id="b-area" type="number" min="1" max="100000" value="100" required></label>
+<label>Style<select id="b-style"><option value="3,8">Simple — pots, herbs, easy flowers</option><option value="10,25" selected>Premium — borders, path, layered planting</option><option value="25,60">Luxury — stone, lighting, feature planting</option></select></label>
+<button class="btn" type="submit">Estimate budget</button></form>
+<p class="tool-result" id="budget-result" role="status"></p></section>
+
+<section class="tool-panel" id="pet-safe"><span class="tool-ico" aria-hidden="true">🐾</span><h2>Pet-Safe Plant Finder</h2>
+<p>General guidance for cats and dogs. “Safer” does not mean edible — if a pet eats any plant and seems unwell, contact a vet. Verify a specific plant with the ASPCA database before buying.</p>
+<form class="tool-form" id="pet-form">
+<label>Show<select id="p-filter"><option value="all">All plants</option><option value="safe">Safer for pets</option><option value="unsafe">Keep away from pets</option></select></label>
+<label>Search<input id="p-search" type="search" placeholder="e.g. monstera"></label></form>
+<ul class="pet-list" id="pet-list"></ul></section>
+
+<section class="tool-panel" id="sun"><span class="tool-ico" aria-hidden="true">☀️</span><h2>Sun Tracker</h2>
+<p>Direction notes assume the northern hemisphere; in the southern hemisphere, north and south swap. Hours of direct sun matter most.</p>
+<form class="tool-form" id="sun-form">
+<label>Balcony / window faces<select id="sun-dir"><option>South</option><option>East</option><option>West</option><option>North</option></select></label>
+<label>Direct sun hours per day: <output id="sun-out">4</output><input id="sun-hours" type="range" min="0" max="12" step="1" value="4"></label>
+<button class="btn" type="submit">Find matching plants</button></form>
+<p class="tool-result" id="sun-result" role="status"></p></section>
+
+<section class="tool-panel" id="day-night"><span class="tool-ico" aria-hidden="true">🌙</span><h2>Day / Night Garden Slider</h2>
+<p>Drag the slider: the same balcony garden in daylight, and after dark with its lamps lit. A visualisation to help you imagine evening lighting.</p>
+<div class="ba-slider" id="ba-slider">
+<img src="../assets/img/balcony.jpg?v=20270101f" alt="Balcony garden in bright daylight with flowers and planter boxes">
+<div class="ba-night"><img src="../assets/img/balcony-night.jpg?v=20270101f" alt="The same balcony garden at night with warm string lights glowing"></div>
+<span class="ba-label ba-day">Day</span><span class="ba-label ba-night-label">Night</span>
+<input id="ba-range" type="range" min="0" max="100" value="50" aria-label="Reveal night view">
+</div></section>
+
+</div></main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div><a class="brand light" href="../index.html"><img class="logo-mark" src="../assets/img/logo-mark.png" alt="" width="199" height="189"><span class="brand-text">VINEARA<small>Bloom Daily</small></span></a>
+<p>A premium gardening magazine for indoor plants, plant care, balcony and vegetable gardening, garden design and calm green living.</p></div>
+<nav aria-label="Categories"><h3>Categories</h3><ul><li><a href="../categories/indoor-plants/">Indoor Plants</a></li><li><a href="../categories/plant-care/">Plant Care</a></li><li><a href="../categories/balcony-gardening/">Balcony Gardening</a></li><li><a href="../categories/vegetable-gardening/">Vegetable Gardening</a></li><li><a href="../categories/garden-design/">Garden Design</a></li><li><a href="../categories/beginner-gardening/">Beginner Gardening</a></li><li><a href="../categories/gardening-tips/">Gardening Tips</a></li></ul></nav>
+<nav aria-label="Company"><h3>Vineara</h3><ul>
+<li><a href="../about/">About</a></li><li><a href="../tools/">Garden Tools</a></li><li><a href="../contact/">Contact</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li><li><a href="../terms/">Terms</a></li>
+<li><a href="../affiliate-disclosure/">Affiliate Disclosure</a></li></ul></nav>
+<div><h3>Follow along</h3><p>Save our guides on Pinterest and grow with us, one leaf at a time.</p>
+<p><a class="btn btn-gold" href="https://www.pinterest.com/vineara" rel="noopener">Follow on Pinterest</a></p></div>
+</div><div class="wrap footer-base">© 2027 VINEARA · Bloom Daily · Made for gardeners everywhere.</div></footer>
+<script src="../assets/js/main.js?v=20270101f"></script>
+</body></html>

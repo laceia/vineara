@@ -15,6 +15,10 @@ function apply(phase){
     var want=lampOn?img.getAttribute('data-night'):img.getAttribute('data-day');
     if(img.getAttribute('src')!==want)img.setAttribute('src',want);
   });
+  var cap=document.querySelector('#hero-caption');
+  if(cap)cap.textContent={morning:'The Garden Arch \u00B7 Morning Light',afternoon:'The Garden Arch \u00B7 Afternoon Sun',sunset:'The Garden Arch \u00B7 Golden Hour',night:'The Garden Arch \u00B7 Lanterns Lit'}[phase]||cap.textContent;
+  var em=document.querySelector('.hero-cinematic h1 em');
+  if(em)em.textContent=(phase==='night'||phase==='sunset')?'by lamplight.':'in sunlight.';
   document.querySelectorAll('.theme-toggle').forEach(function(b){
     b.setAttribute('aria-pressed',dark?'true':'false');
     b.setAttribute('aria-label',dark?'Switch to daylight garden':'Switch to night garden');
@@ -249,4 +253,97 @@ document.querySelectorAll('img').forEach(function(img){
   });
   host.appendChild(layer);
 });
+})();
+
+/* Garden Tools: free client-side helpers (estimates / general guidance) */
+(function(){
+function show(id,html){var el=document.querySelector(id);if(el){el.innerHTML=html;el.classList.add('show');}}
+/* Water Reminder */
+var wf=document.querySelector('#water-form');
+if(wf){
+  try{var saved=JSON.parse(localStorage.getItem('vineara-water')||'null');
+    if(saved&&saved.next)show('#water-result','Saved reminder: water your <strong>'+saved.plant+'</strong> around <strong>'+saved.next+'</strong>. Check the soil first — if still moist, wait a day or two.');
+  }catch(e){}
+  wf.addEventListener('submit',function(e){e.preventDefault();
+    var sel=document.querySelector('#w-plant');
+    var days=Math.max(1,Math.round(parseFloat(sel.value)*parseFloat(document.querySelector('#w-pot').value)*parseFloat(document.querySelector('#w-season').value)));
+    var next=new Date();next.setDate(next.getDate()+days);
+    var label=next.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+    var plant=sel.options[sel.selectedIndex].text;
+    try{localStorage.setItem('vineara-water',JSON.stringify({plant:plant,next:label}));}catch(err){}
+    show('#water-result','Water about every <strong>'+days+' day'+(days===1?'':'s')+'</strong>. Next watering: <strong>'+label+'</strong> (saved on this device). Always check soil moisture first.');
+  });
+}
+/* Season Calendar */
+var sf=document.querySelector('#season-form');
+if(sf){
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var guide=[
+   'Plan beds and order seeds. Sow chillies and aubergines indoors with warmth and light.',
+   'Sow tomatoes and peppers indoors. Chit seed potatoes; prune dormant fruit trees.',
+   'Sow peas, broad beans and spinach outdoors in mild areas; start tomatoes indoors.',
+   'Sow carrots, beetroot, lettuce and herbs. Plant potatoes; harden off seedlings.',
+   'Plant out tender crops after last frost. Sow beans, courgettes and sweetcorn.',
+   'Sow salad leaves and herbs in succession. Plant out brassicas; water deeply.',
+   'Sow autumn carrots and spring cabbage. Harvest regularly to keep crops coming.',
+   'Sow spinach and winter lettuce. Take cuttings; collect seeds from favourites.',
+   'Sow overwintering onions and broad beans. Plant spring bulbs.',
+   'Plant garlic and spring bulbs. Mulch beds and sow green manures.',
+   'Plant bare-root trees and shrubs. Protect tender plants from frost.',
+   'Rest, mulch and plan. Sow microgreens indoors for fresh winter leaves.'];
+  var msel=document.querySelector('#s-month');
+  months.forEach(function(m,i){var o=document.createElement('option');o.value=i;o.textContent=m;msel.appendChild(o);});
+  msel.value=new Date().getMonth();
+  sf.addEventListener('submit',function(e){e.preventDefault();
+    var idx=(parseInt(msel.value,10)+parseInt(document.querySelector('#s-hemi').value,10))%12;
+    show('#season-result','<strong>'+months[msel.value]+':</strong> '+guide[idx]+' <em>General temperate guidance — check your local frost dates.</em>');
+  });
+}
+/* Budget Calculator */
+var bf=document.querySelector('#budget-form');
+if(bf)bf.addEventListener('submit',function(e){e.preventDefault();
+  var area=Math.max(1,parseFloat(document.querySelector('#b-area').value)||0);
+  var range=document.querySelector('#b-style').value.split(',').map(Number);
+  var lo=Math.round(area*range[0]/10)*10,hi=Math.round(area*range[1]/10)*10;
+  show('#budget-result','Rough materials estimate: <strong>$'+lo.toLocaleString()+' – $'+hi.toLocaleString()+'</strong> for '+area+' sq ft. Labour, tools and local prices are extra — treat this as a planning range, not a quote.');
+});
+/* Pet-Safe Finder */
+var petList=document.querySelector('#pet-list');
+if(petList){
+  var plants=[
+   ['Spider plant',1],['Boston fern',1],['Calathea',1],['Parlor palm',1],['African violet',1],['Haworthia',1],['Areca palm',1],['Bird\u2019s nest fern',1],
+   ['Pothos',0],['Monstera',0],['Snake plant',0],['Philodendron',0],['Aloe vera',0],['Peace lily',0],['True lilies (Lilium) — especially dangerous for cats',0],['Dieffenbachia',0]];
+  function render(){
+    var f=document.querySelector('#p-filter').value;
+    var q=(document.querySelector('#p-search').value||'').toLowerCase();
+    petList.innerHTML=plants.filter(function(pl){
+      return (f==='all'||(f==='safe')===(pl[1]===1))&&pl[0].toLowerCase().indexOf(q)>-1;
+    }).map(function(pl){
+      return '<li><strong>'+pl[0]+'</strong><br><span class="tag '+(pl[1]?'safe">Safer for pets':'unsafe">Keep away from pets')+'</span></li>';
+    }).join('')||'<li>No match — try another name, and verify with the ASPCA database.</li>';
+  }
+  document.querySelector('#p-filter').addEventListener('change',render);
+  document.querySelector('#p-search').addEventListener('input',render);
+  render();
+}
+/* Sun Tracker */
+var sunForm=document.querySelector('#sun-form');
+if(sunForm){
+  var hours=document.querySelector('#sun-hours'),out=document.querySelector('#sun-out');
+  hours.addEventListener('input',function(){out.textContent=hours.value;});
+  sunForm.addEventListener('submit',function(e){e.preventDefault();
+    var h=parseInt(hours.value,10),dir=document.querySelector('#sun-dir').value,msg;
+    if(h<3)msg='Low light: ferns, hostas, calathea, spider plant and leafy herbs like mint.';
+    else if(h<=6)msg='Medium light: pothos, monstera, peace lily, parsley, lettuce and most houseplants.';
+    else msg='Full sun: tomatoes, peppers, rosemary, lavender, succulents and flowering annuals.';
+    show('#sun-result','<strong>'+dir+'-facing, '+h+'h direct sun.</strong> '+msg+' Watch summer midday heat on west-facing glass.');
+  });
+}
+/* Before/After day-night slider */
+var ba=document.querySelector('#ba-range');
+if(ba){
+  var slider=document.querySelector('#ba-slider'),night=slider.querySelector('.ba-night');
+  function setBA(){night.style.clipPath='inset(0 0 0 '+ba.value+'%)';slider.style.setProperty('--ba',ba.value+'%');}
+  ba.addEventListener('input',setBA);setBA();
+}
 })();
