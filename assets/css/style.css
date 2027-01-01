@@ -569,35 +569,35 @@ html[data-theme="dark"] .brand .logo-mark,.brand.light .logo-mark{background:non
 }
 
 /* ===== v8: slow day/night crossfade (owner request) ===== */
-/* Paired photos: night layer stacked over day photo, fades over 2.5s */
+/* Paired photos: night layer stacked over day photo, fades over 5s */
 .paired-wrap{display:block;position:relative;line-height:0}
 .cat-card>.paired-wrap,.hero>.paired-wrap{display:contents}
 img.paired-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;
-transition:opacity 2.5s ease-in-out,transform .9s cubic-bezier(.22,1,.36,1),filter 2s ease}
+transition:opacity 5s ease-in-out,transform .9s cubic-bezier(.22,1,.36,1),filter 4s ease}
 html[data-phase="night"] img.paired-layer,html[data-phase="sunset"] img.paired-layer{opacity:1}
 .article-hero .paired-layer,.inspire .paired-layer{border-radius:24px}
 /* base photo must stay the day version; night comes from the fading layer */
 html[data-theme="dark"] .hero img.paired-photo,html[data-phase="night"] .hero img.paired-photo{content:normal}
 .hero-cinematic{background-image:none}
 /* headline accent + caption fade before swapping words */
-.hero-cinematic h1 em,#hero-caption{transition:opacity .65s ease}
+.hero-cinematic h1 em,#hero-caption{transition:opacity 1.2s ease}
 .hero-cinematic h1 em.text-fading,#hero-caption.text-fading{opacity:0}
 /* gradual lamp glow, sky orb, photo light */
-.lamp-glow{transition:opacity 2.5s ease-in-out}
-.photo-lamp-glow{transition:opacity 2.5s ease-in-out}
-.sky-orb{transition:all 2.5s ease-in-out}
-img{transition:filter 2s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.lamp-glow{transition:opacity 5s ease-in-out}
+.photo-lamp-glow{transition:opacity 5s ease-in-out}
+.sky-orb{transition:all 5s ease-in-out}
+img{transition:filter 4s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 /* fireflies fade in/out instead of popping */
-body::after{content:""!important;position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity 2.5s ease-in-out;
+body::after{content:""!important;position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity 5s ease-in-out;
 background-image:radial-gradient(3px 3px at 12% 30%,#ffe9a3,transparent 60%),radial-gradient(2.5px 2.5px at 28% 68%,#ffdf7e,transparent 60%),radial-gradient(3px 3px at 46% 22%,#fff3b0,transparent 60%),radial-gradient(2.5px 2.5px at 63% 55%,#ffe9a3,transparent 60%),radial-gradient(3px 3px at 78% 34%,#ffdf7e,transparent 60%),radial-gradient(2.5px 2.5px at 90% 72%,#fff3b0,transparent 60%),radial-gradient(2px 2px at 36% 86%,#ffe9a3,transparent 60%),radial-gradient(2px 2px at 84% 90%,#ffdf7e,transparent 60%);
 filter:drop-shadow(0 0 6px rgba(255,205,80,.95));animation:fireflies 7s ease-in-out infinite alternate}
 html[data-theme="dark"] body::after{opacity:1}
 @keyframes fireflies{from{transform:translateY(0)}50%{transform:translateY(-8px)}to{transform:translateY(-14px)}}
-/* theme colours melt over ~1.8s while toggling (class added by JS) */
-html.theme-animating body{transition:background-color 1.8s ease,color 1.8s ease}
+/* theme colours melt over ~4s while toggling (class added by JS) */
+html.theme-animating body{transition:background-color 4s ease,color 4s ease}
 html.theme-animating *,html.theme-animating *::before,html.theme-animating *::after{
-transition:background-color 1.8s ease,color 1.8s ease,border-color 1.8s ease,box-shadow 1.8s ease,fill 1.8s ease,stroke 1.8s ease,opacity 2.5s ease-in-out!important}
-html.theme-animating img.paired-layer{transition:opacity 2.5s ease-in-out,transform .9s cubic-bezier(.22,1,.36,1),filter 2s ease!important}
+transition:background-color 4s ease,color 4s ease,border-color 4s ease,box-shadow 4s ease,fill 4s ease,stroke 4s ease,opacity 5s ease-in-out!important}
+html.theme-animating img.paired-layer{transition:opacity 5s ease-in-out,transform .9s cubic-bezier(.22,1,.36,1),filter 4s ease!important}
 @media(prefers-reduced-motion:reduce){
 img.paired-layer,.lamp-glow,.photo-lamp-glow,.sky-orb,body::after,.hero-cinematic h1 em,#hero-caption{transition:none!important}
 html.theme-animating *,html.theme-animating *::before,html.theme-animating *::after{transition:none!important}

@@ -52,7 +52,7 @@ function apply(phase){
   if(changed&&!firstApply&&!reducedMotion){
     root.classList.add('theme-animating');
     clearTimeout(window.__vinearaThemeTimer);
-    window.__vinearaThemeTimer=setTimeout(function(){root.classList.remove('theme-animating');},2700);
+    window.__vinearaThemeTimer=setTimeout(function(){root.classList.remove('theme-animating');},5200);
   }
   firstApply=false;
 }
