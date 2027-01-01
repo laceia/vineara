@@ -11,7 +11,7 @@ hosted in this repository (no hotlinking).
 | hero.jpg | Ksenia Chernaya | https://www.pexels.com/photo/lamp-and-a-potted-plant-in-a-living-room-5806984/ | Pexels License (free) |
 | indoor-plants.jpg | Tuğçe Açıkyürek | https://www.pexels.com/photo/plant-lamp-and-armchair-near-wall-16751826/ | Pexels License (free) |
 | garden-day.jpg | luiz carlos reis e silva | https://www.pexels.com/photo/pathway-between-trees-4054911/ | Pexels License (free) |
-| garden-night.jpg | Alexander Mass | https://www.pexels.com/photo/lanterns-and-umbrellas-on-the-restaurant-terrace-at-night-25489328/ | Pexels License (free) |
+| garden-night.jpg | Derived edit of garden-day.jpg (luiz carlos reis e silva) | night version of the same archway, AI-edited 2027-01-01: moonlight + glowing lanterns | Pexels License (free), edited | Pexels License (free) |
 | balcony.jpg | Damir Mijailovic | https://www.pexels.com/photo/garden-with-bright-blossoming-flowers-and-creeping-plants-4395272/ | Pexels License (free) |
 | plant-care.jpg | cottonbro studio | https://www.pexels.com/photo/close-up-photo-of-a-hand-watering-plant-9730467/ | Pexels License (free) |
 | vegetable.jpg | Ellie Pov_In Poetry | https://www.pexels.com/photo/ripening-tomatoes-on-vine-in-garden-setting-33461590/ | Pexels License (free) |
@@ -19,3 +19,15 @@ hosted in this repository (no hotlinking).
 | garden-design.jpg | Tito Zzzz | https://www.pexels.com/photo/flowers-and-plants-around-bench-in-garden-25284289/ | Pexels License (free) |
 | inspiration.jpg | Jakob Andersson | https://www.pexels.com/photo/charming-garden-path-with-floral-archway-33017836/ | Pexels License (free) |
 | tips.jpg | Gary Barnes | https://www.pexels.com/photo/smiling-woman-cutting-stems-of-roses-6231847/ | Pexels License (free) |
+
+## Paired day/night versions (2027-01-01)
+
+Day = sunlight, lamp OFF. Night = dark, lamp ON glowing. Same scene both ways,
+swapped by the Day/Night toggle and visitor local time.
+
+| File | Derived from | Edit |
+|---|---|---|
+| indoor-plants.jpg | Tuğçe Açıkyürek photo (above) | AI-edited daytime version: floor lamp OFF, bright daylight |
+| indoor-plants-night.jpg | Tuğçe Açıkyürek photo (above) | AI-edited night version: dark room, floor lamp ON glowing warm |
+| balcony-night.jpg | Damir Mijailovic balcony.jpg (above) | AI-edited night version: string lights glowing |
+| garden-night.jpg | luiz carlos reis e silva garden-day.jpg (above) | AI-edited night version: moonlight, lanterns glowing |

@@ -8,6 +8,13 @@ function apply(phase){
   root.setAttribute('data-phase',phase);
   root.setAttribute('data-theme',phase==='night'?'dark':'light');
   var dark=phase==='night';
+  /* Paired day/night photos: day = sunlight, lamp OFF; night = dark, lamp ON.
+     Sunset uses the night (lamp-on) version, like lamps coming on at dusk. */
+  var lampOn=(phase==='night'||phase==='sunset');
+  document.querySelectorAll('img[data-day][data-night]').forEach(function(img){
+    var want=lampOn?img.getAttribute('data-night'):img.getAttribute('data-day');
+    if(img.getAttribute('src')!==want)img.setAttribute('src',want);
+  });
   document.querySelectorAll('.theme-toggle').forEach(function(b){
     b.setAttribute('aria-pressed',dark?'true':'false');
     b.setAttribute('aria-label',dark?'Switch to daylight garden':'Switch to night garden');
@@ -24,6 +31,7 @@ document.querySelectorAll('.theme-toggle').forEach(function(b){
     apply(night?dayPhase():'night');
   });
 });
+document.querySelectorAll('img[data-night]').forEach(function(img){var p=new Image();p.src=img.getAttribute('data-night');});
 apply(root.getAttribute('data-phase')||autoPhase());
 setInterval(function(){apply(effective());},60000);
 var navBtn=document.querySelector('.nav-toggle');
@@ -223,9 +231,7 @@ hero.appendChild(layer);
    Positions mapped to lamp locations in each photo (percent of frame). */
 (function(){
 var lamps={
- 'indoor-plants.jpg':[[45,22,190]],
- 'hero.jpg':[[43,42,190]],
- 'garden-night.jpg':[[50,73,170],[76,57,130]]
+ 'hero.jpg':[[43,42,190]]
 };
 document.querySelectorAll('img').forEach(function(img){
   var name=(img.getAttribute('src')||'').split('/').pop();

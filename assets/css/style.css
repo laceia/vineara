@@ -457,3 +457,7 @@ html[data-theme="dark"] .brand .logo-mark,.brand.light .logo-mark{background:#fa
 html[data-theme="light"][data-phase="morning"] .lamp-glow,html[data-theme="light"][data-phase="afternoon"] .lamp-glow,
 html[data-theme="light"][data-phase="morning"] .photo-lamp-glow,html[data-theme="light"][data-phase="afternoon"] .photo-lamp-glow{opacity:0!important}
 html[data-theme="light"] body::after{content:none!important}
+
+/* Paired day/night photos carry their own light — no phase filter darkening */
+html[data-phase] img.paired-photo{filter:none;transition:opacity .6s ease}
+html[data-phase="sunset"] img.paired-photo{filter:sepia(.12) saturate(1.08)}
