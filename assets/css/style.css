@@ -175,3 +175,27 @@ radial-gradient(260px 170px at 90% 8%,rgba(255,205,90,.22),transparent 70%)}
 html{scroll-behavior:auto}
 *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* unique garden touches */
+.seasonal-greeting{margin:.45em 0 0;font-size:.95rem!important;font-style:italic;color:#ffe9a3!important}
+.plant-of-day{background:linear-gradient(130deg,var(--cream),var(--card));border:1px solid var(--line);
+border-radius:26px;padding:34px 38px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.plant-of-day::before{content:"";position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(200px 140px at 92% 0%,var(--ray),transparent 70%),
+radial-gradient(200px 140px at 4% 100%,var(--glow),transparent 70%)}
+.plant-of-day>*{position:relative}
+.plant-of-day h2{margin:.2em 0;font-size:clamp(1.6rem,3vw,2.2rem)}
+.plant-of-day p{color:var(--muted);max-width:44em}
+.sound-toggle{display:inline-flex;align-items:center;gap:7px;background:var(--card);color:var(--ink);
+border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.sound-toggle[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 16px rgba(255,190,70,.35)}
+.sound-toggle:focus-visible{outline:3px solid #e6c85a;outline-offset:2px}
+.leaf-fall{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.leaf-fall i{position:absolute;top:-4vh;width:13px;height:13px;border-radius:0 80% 0 80%;
+background:linear-gradient(135deg,#66bb6a,#2e7d32);opacity:.55;
+animation:leaf-fall linear infinite}
+html[data-theme="dark"] .leaf-fall i{background:linear-gradient(135deg,#e6c85a,#8a6d12);opacity:.4}
+@keyframes leaf-fall{
+0%{transform:translate3d(0,-4vh,0) rotate(0deg)}
+50%{transform:translate3d(4vw,52vh,0) rotate(200deg)}
+100%{transform:translate3d(-2vw,108vh,0) rotate(380deg)}}
+@media(max-width:900px){.sound-toggle .st-label{display:none}.sound-toggle{padding:8px 12px}.plant-of-day{padding:26px 22px}}
