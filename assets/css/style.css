@@ -444,3 +444,11 @@ html[data-phase="night"] .lamp-glow{opacity:.6}
 .theme-toggle,.sound-toggle{padding:8px 10px;min-height:40px}
 .nav-toggle{width:42px;min-height:40px}
 }
+
+/* v5 logo #10 exact cropped mark */
+.logo-mark{width:auto;height:44px;object-fit:contain;filter:none}
+html[data-theme="dark"] .brand .logo-mark,.brand.light .logo-mark{background:#faf6eb;border-radius:10px;padding:4px 6px}
+.brand-text small::before,.brand-text small::after{content:none}
+.brand-text small{letter-spacing:.22em}
+@media(max-width:640px){.logo-mark{height:38px}}
+@media(max-width:420px){.logo-mark{height:34px}}
