@@ -53,24 +53,36 @@ function palette(phase){var c={},n={},k;for(k in BASE)c[k]=parseCol(BASE[k]);for
  var p=PAL[phase];for(k in p.c)c[k]=parseCol(p.c[k]);for(k in p.n)n[k]=p.n[k];return{c:c,n:n};}
 var cur=null,rafId=null;
 function paint(state){
+ /* fractional rgb: integer rounding made visible 1-unit steps near the end */
  for(var k in state.c){var v=state.c[k];
-  root.style.setProperty(k,'rgba('+Math.round(v[0])+','+Math.round(v[1])+','+Math.round(v[2])+','+v[3].toFixed(3)+')');}
- for(var k2 in state.n)root.style.setProperty(k2,state.n[k2].toFixed(4));
+  root.style.setProperty(k,'rgba('+v[0].toFixed(2)+','+v[1].toFixed(2)+','+v[2].toFixed(2)+','+v[3].toFixed(4)+')');}
+ for(var k2 in state.n)root.style.setProperty(k2,state.n[k2].toFixed(5));
  var s=state.c['--shadow-c'];
- root.style.setProperty('--shadow','0 14px 36px rgba('+Math.round(s[0])+','+Math.round(s[1])+','+Math.round(s[2])+','+s[3].toFixed(3)+')');
+ root.style.setProperty('--shadow','0 14px 36px rgba('+s[0].toFixed(2)+','+s[1].toFixed(2)+','+s[2].toFixed(2)+','+s[3].toFixed(4)+')');
 }
-function ease(t){return .5-.5*Math.cos(Math.PI*t);} /* easeInOutSine: gentle tail, no end step */
+/* Quintic smootherstep: derivative is zero at BOTH ends and the last 30%
+   is extra gradual (only ~16% of the change happens after t=.7, spread
+   ever thinner), so the tail melts away instead of landing with a step. */
+function ease(t){return t*t*t*(t*(t*6-15)+10);}
 /* text swaps fade out/in across the melt midpoint — never a hard swap */
 var textJobs=[];
 function queueText(el,text){if(el&&text&&el.textContent!==text)textJobs.push({el:el,text:text,done:false});}
 function meltTo(phase,instant){
  var target=palette(phase);
  if(instant||reducedMotion||!cur){cur=target;paint(cur);
-  textJobs.forEach(function(j){j.el.textContent=j.text;j.el.style.opacity='';});textJobs=[];return;}
- var from=JSON.parse(JSON.stringify(cur)),start=null,DUR=3000;
+  textJobs.forEach(function(j){j.el.textContent=j.text;j.el.style.opacity='1';});textJobs=[];return;}
+ var from=JSON.parse(JSON.stringify(cur)),last=null,elapsed=0,DUR=2000;
+ /* theme-animating is added once and NEVER removed: removing it at the
+    end re-enabled base transitions/will-change changes and repainted —
+    that repaint was the end step. It now stays for the page lifetime. */
  root.classList.add('theme-animating');
  if(rafId)cancelAnimationFrame(rafId);
- function frame(ts){if(!start)start=ts;var t=Math.min(1,(ts-start)/DUR),e=ease(t),k,i;
+ function frame(ts){
+  /* Virtual clock capped at 50ms/frame: a dropped frame near the end
+     used to jump t straight to 1 in one visible step. Now jank only
+     stretches the melt slightly; progress per frame stays tiny. */
+  if(last===null)last=ts;elapsed+=Math.min(ts-last,50);last=ts;
+  var t=Math.min(1,elapsed/DUR),e=ease(t),k,i;
   for(k in target.c){cur.c[k]=from.c[k].map(function(v,i){return v+(target.c[k][i]-v)*e;});}
   for(k in target.n){cur.n[k]=from.n[k]+(target.n[k]-from.n[k])*e;}
   paint(cur);
@@ -79,10 +91,11 @@ function meltTo(phase,instant){
   textJobs.forEach(function(j){j.el.style.opacity=op.toFixed(3);
    if(t>=.5&&!j.done){j.el.textContent=j.text;j.done=true;}});
   if(t<1){rafId=requestAnimationFrame(frame);}
-  else{cur=target;paint(cur);rafId=null;
-   textJobs.forEach(function(j){j.el.style.opacity='1';});
-   requestAnimationFrame(function(){root.classList.remove('theme-animating');
-    textJobs.forEach(function(j){j.el.style.opacity='';});textJobs=[];});}
+  else{/* END: absolutely nothing changes after the final paint.
+     Inline styles stay forever, layers stay mounted, clones stay,
+     class stays, text opacity stays '1'. No cleanup, no toggling. */
+   cur=target;paint(cur);rafId=null;
+   textJobs.forEach(function(j){j.el.style.opacity='1';});textJobs=[];}
  }
  rafId=requestAnimationFrame(frame);
 }

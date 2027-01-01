@@ -833,3 +833,12 @@ img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
 html:not(.theme-animating) img.paired-layer{will-change:opacity}
 .brand.light .logo-mark{content:url("../img/logo-mark-light.png");background:none;padding:0}
 html[data-theme] .site-header .brand img.logo-mark{content:normal!important;background:none!important;padding:0!important}
+
+/* ===== v15: zero end-state changes (owner: step at the very end) =====
+   theme-animating now stays forever (JS never removes it), so nothing
+   re-enables/repaints at t=duration. will-change is permanent too —
+   toggling layer promotion at the end sharpened/repainted the photo. */
+img.paired-layer{will-change:opacity}
+html.theme-animating .leaf-fall i,html.theme-animating body::after,
+html.theme-animating .sky-orb,html.theme-animating .hero img,
+html.theme-animating .lamp-glow i,html.theme-animating .photo-lamp-glow i{animation-play-state:running!important}
