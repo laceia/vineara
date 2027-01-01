@@ -26,6 +26,7 @@ document.querySelectorAll('img[data-day][data-night]').forEach(function(img){
   night.setAttribute('loading',img.getAttribute('loading')||'lazy');
   night.setAttribute('decoding','async');
   wrap.appendChild(night);
+  if(night.decode){night.decode().catch(function(){});}
 });
 var lastPhase=null;
 function apply(phase){

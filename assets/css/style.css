@@ -631,3 +631,33 @@ html[data-phase="afternoon"] .hero-scrim{background:linear-gradient(90deg,rgba(5
 @media(max-width:700px){
  html[data-phase="morning"] .hero-scrim,html[data-phase="afternoon"] .hero-scrim{background:linear-gradient(0deg,rgba(10,30,12,.86) 0%,rgba(10,30,12,.40) 52%,rgba(10,30,12,.06) 78%),linear-gradient(180deg,rgba(10,30,12,.28) 0%,rgba(10,30,12,0) 30%)}
 }
+
+/* ===== v10: smooth 5s transition on mobile (GPU opacity only) ===== */
+/* Crossfade animates opacity only — compositor work, no repaint of filters */
+img.paired-layer{transform:translateZ(0);backface-visibility:hidden;transition:opacity 5s ease-in-out}
+.hero img.paired-layer{will-change:opacity}
+html.theme-animating img.paired-layer{will-change:opacity;transition:opacity 5s ease-in-out!important}
+html:not(.theme-animating) img.paired-layer{will-change:auto}
+.hero img.paired-layer{will-change:opacity}
+/* Stop the expensive every-element colour transition: only large surfaces melt */
+html.theme-animating *,html.theme-animating *::before,html.theme-animating *::after{transition:none!important}
+html.theme-animating body,html.theme-animating .site-header,html.theme-animating .site-footer,
+html.theme-animating .hero-cinematic,html.theme-animating main>section{
+transition:background-color 4s ease,color 4s ease!important}
+html.theme-animating img.paired-layer{transition:opacity 5s ease-in-out!important}
+html.theme-animating .lamp-glow,html.theme-animating .photo-lamp-glow,
+html.theme-animating body::after{transition:opacity 5s ease-in-out!important}
+/* Pause ambient animation while crossfading so the GPU does one job */
+html.theme-animating .leaf-fall i,html.theme-animating .leaf-fall i svg,
+html.theme-animating body::after,html.theme-animating .sky-orb,
+html.theme-animating .hero img,html.theme-animating .article-hero img,
+html.theme-animating .lamp-glow i,html.theme-animating .photo-lamp-glow i{
+animation-play-state:paused!important}
+/* Offscreen sections skip rendering work until scrolled near */
+main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 720px}
+.site-footer{content-visibility:auto;contain-intrinsic-size:auto 420px}
+@media(prefers-reduced-motion:reduce){
+img.paired-layer,.lamp-glow,.photo-lamp-glow,body::after{transition:none!important;will-change:auto}
+html.theme-animating body,html.theme-animating .site-header,html.theme-animating .site-footer,
+html.theme-animating .hero-cinematic,html.theme-animating main>section{transition:none!important}
+}
