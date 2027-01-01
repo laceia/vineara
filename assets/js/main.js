@@ -4,21 +4,41 @@ function autoPhase(){var h=new Date().getHours();return h>=5&&h<11?'morning':h>=
 function dayPhase(){var p=autoPhase();return (p==='night'||p==='sunset')?'afternoon':p;}
 function effective(){var m=null;try{m=sessionStorage.getItem('vineara-manual');}catch(e){}
   if(m==='night')return 'night';if(m==='day')return dayPhase();return autoPhase();}
+var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var firstApply=true;
+function fadeText(el,text){
+  if(!el||!text||el.textContent===text)return;
+  if(firstApply||reducedMotion){el.textContent=text;return;}
+  el.classList.add('text-fading');
+  setTimeout(function(){el.textContent=text;el.classList.remove('text-fading');},650);
+}
+/* Stack a night copy over each paired day photo for a slow crossfade */
+document.querySelectorAll('img[data-day][data-night]').forEach(function(img){
+  img.setAttribute('src',img.getAttribute('data-day'));
+  var wrap=document.createElement('span');
+  wrap.className='paired-wrap';
+  img.parentNode.insertBefore(wrap,img);
+  wrap.appendChild(img);
+  var night=document.createElement('img');
+  night.className=img.className+' paired-layer';
+  night.setAttribute('src',img.getAttribute('data-night'));
+  night.setAttribute('alt','');night.setAttribute('aria-hidden','true');
+  night.setAttribute('loading',img.getAttribute('loading')||'lazy');
+  night.setAttribute('decoding','async');
+  wrap.appendChild(night);
+});
 function apply(phase){
   root.setAttribute('data-phase',phase);
   root.setAttribute('data-theme',phase==='night'?'dark':'light');
   var dark=phase==='night';
   /* Paired day/night photos: day = sunlight, lamp OFF; night = dark, lamp ON.
      Sunset uses the night (lamp-on) version, like lamps coming on at dusk. */
-  var lampOn=(phase==='night'||phase==='sunset');
-  document.querySelectorAll('img[data-day][data-night]').forEach(function(img){
-    var want=lampOn?img.getAttribute('data-night'):img.getAttribute('data-day');
-    if(img.getAttribute('src')!==want)img.setAttribute('src',want);
-  });
+  /* Crossfade handled in CSS: night layer opacity follows data-phase.
+     Base img always shows the day photo underneath. */
   var cap=document.querySelector('#hero-caption');
-  if(cap)cap.textContent={morning:'The Garden Arch \u00B7 Morning Light',afternoon:'The Garden Arch \u00B7 Afternoon Sun',sunset:'The Garden Arch \u00B7 Golden Hour',night:'The Garden Arch \u00B7 Lanterns Lit'}[phase]||cap.textContent;
+  fadeText(cap,{morning:'The Garden Arch \u00B7 Morning Light',afternoon:'The Garden Arch \u00B7 Afternoon Sun',sunset:'The Garden Arch \u00B7 Golden Hour',night:'The Garden Arch \u00B7 Lanterns Lit'}[phase]);
   var em=document.querySelector('.hero-cinematic h1 em');
-  if(em)em.textContent=(phase==='night'||phase==='sunset')?'by lamplight.':'in sunlight.';
+  fadeText(em,(phase==='night'||phase==='sunset')?'by lamplight.':'in sunlight.');
   document.querySelectorAll('.theme-toggle').forEach(function(b){
     b.setAttribute('aria-pressed',dark?'true':'false');
     b.setAttribute('aria-label',dark?'Switch to daylight garden':'Switch to night garden');
@@ -26,6 +46,12 @@ function apply(phase){
     if(icon)icon.textContent=dark?'\u2600\uFE0F':'\uD83C\uDF19';
     if(text)text.textContent=dark?'Daylight':'Night garden';
   });
+  if(!firstApply&&!reducedMotion){
+    root.classList.add('theme-animating');
+    clearTimeout(window.__vinearaThemeTimer);
+    window.__vinearaThemeTimer=setTimeout(function(){root.classList.remove('theme-animating');},2700);
+  }
+  firstApply=false;
 }
 window.__vinearaApplyPhase=apply;
 document.querySelectorAll('.theme-toggle').forEach(function(b){
@@ -35,7 +61,6 @@ document.querySelectorAll('.theme-toggle').forEach(function(b){
     apply(night?dayPhase():'night');
   });
 });
-document.querySelectorAll('img[data-night]').forEach(function(img){var p=new Image();p.src=img.getAttribute('data-night');});
 apply(root.getAttribute('data-phase')||autoPhase());
 setInterval(function(){apply(effective());},60000);
 var navBtn=document.querySelector('.nav-toggle');
@@ -222,7 +247,7 @@ var layer=document.createElement('div');
 layer.className='lamp-glow';layer.setAttribute('aria-hidden','true');
 /* positions matched to lanterns in garden-night.jpg: left path, right path,
    centre-left, centre-right, gazebo */
-[[50,73],[76,57]].forEach(function(pos){
+[[81,20],[69,53],[35,56],[60,61]].forEach(function(pos){
   var s=document.createElement('i');
   s.style.left=pos[0]+'%';s.style.top=pos[1]+'%';
   layer.appendChild(s);
