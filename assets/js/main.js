@@ -191,3 +191,19 @@ if(document.querySelector('.article-hero')){
   update();
 }
 })();
+
+/* Lamp glow spots over the lanterns in the night garden hero photo */
+(function(){
+var hero=document.querySelector('.hero');
+if(!hero)return;
+var layer=document.createElement('div');
+layer.className='lamp-glow';layer.setAttribute('aria-hidden','true');
+/* positions matched to lanterns in garden-night.jpg: left path, right path,
+   centre-left, centre-right, gazebo */
+[[27,72],[70,76],[43,58],[59,56],[51,42]].forEach(function(pos){
+  var s=document.createElement('i');
+  s.style.left=pos[0]+'%';s.style.top=pos[1]+'%';
+  layer.appendChild(s);
+});
+hero.appendChild(layer);
+})();
