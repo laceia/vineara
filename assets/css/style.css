@@ -959,3 +959,22 @@ html[data-theme] .hero-cinematic .hero-sub{color:#f6fbef}
  .hero-dots i{width:14px}.hero-dots i.on{width:22px}
  .hero-foot{gap:10px}
 }
+
+/* ===== v19: deeper mobile audit =====
+   Tap targets 42px->44px equal circles; overflow guard; footer link
+   padding; section spacing mobile; badge contrast; card title rhythm. */
+html,body{overflow-x:hidden}
+.theme-toggle,.sound-toggle,.nav-toggle{min-width:44px;min-height:44px}
+.hero-cinematic .hero-copy .btn{min-height:48px;display:inline-flex;align-items:center}
+.hero-badge{background:rgba(8,38,20,.62);color:#fffdf4}
+.card h3{line-height:1.25}
+.site-footer li{margin:2px 0}
+.site-footer a{display:inline-block;padding:5px 0}
+@media(max-width:700px){
+ .theme-toggle,.sound-toggle{width:44px;padding:0;justify-content:center}
+ .nav-toggle{width:44px}
+ .header-actions{gap:8px}
+ .section{padding:44px 0}
+ .grid{gap:18px}
+ .hero-ctas{gap:10px}
+}
