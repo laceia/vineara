@@ -1031,3 +1031,14 @@ html[data-theme] .inspire a.btn:hover,html[data-theme] .inspire a.btn:focus-visi
  .brand-text small{display:none}
  .sound-toggle{padding:0 10px}
 }
+
+/* ===== v23: compact Sounds button (owner: looked too big) =====
+   Same height as theme/menu buttons, smaller icon + label. */
+.sound-toggle{height:40px;min-height:40px;padding:0 11px;gap:5px;font-size:.8rem;line-height:1}
+.sound-toggle .st-icon{width:16px;height:16px}
+.sound-toggle .st-dot{width:6px;height:6px}
+@media(max-width:700px){
+ .sound-toggle{height:38px;min-height:38px;padding:0 9px;gap:4px;font-size:.76rem}
+ .theme-toggle,.nav-toggle{width:38px;min-width:38px;height:38px;min-height:38px}
+ .header-actions{gap:6px}
+}
