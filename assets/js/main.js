@@ -13,15 +13,17 @@ function fadeText(el,text){
   setTimeout(function(){el.textContent=text;el.classList.remove('text-fading');},650);
 }
 /* Stack a night copy over each paired day photo for a slow crossfade */
+var smallScreen=window.innerWidth<900;
+function mobileSrc(u){return smallScreen?u.replace(/(garden-day|garden-night|balcony|balcony-night|indoor-plants|indoor-plants-night)\.webp/,'$1-m.webp'):u;}
 document.querySelectorAll('img[data-day][data-night]').forEach(function(img){
-  img.setAttribute('src',img.getAttribute('data-day'));
+  img.setAttribute('src',mobileSrc(img.getAttribute('data-day')));
   var wrap=document.createElement('span');
   wrap.className='paired-wrap';
   img.parentNode.insertBefore(wrap,img);
   wrap.appendChild(img);
   var night=document.createElement('img');
   night.className=img.className+' paired-layer';
-  night.setAttribute('src',img.getAttribute('data-night'));
+  night.setAttribute('src',mobileSrc(img.getAttribute('data-night')));
   night.setAttribute('alt','');night.setAttribute('aria-hidden','true');
   night.setAttribute('loading',img.getAttribute('loading')||'lazy');
   night.setAttribute('decoding','async');
@@ -116,7 +118,7 @@ if(pod){
   pod.innerHTML='<span class="eyebrow">Plant of the day</span><h2>'+pick[0]+'</h2><p>'+pick[1]+'</p><p><a class="btn" href="'+pick[2]+'">Read today\u2019s guide</a></p>';
 }
 
-if(!reduced){
+if(!reduced&&window.innerWidth>=900){
   var layer=document.createElement('div');
   layer.className='leaf-fall';layer.setAttribute('aria-hidden','true');
   var tones=[['#7fbf5a','#3e7d2e'],['#a8c256','#5d8a2a'],['#d9a441','#9a6a1d'],['#5da85f','#2e6b34'],['#c97b3d','#8a4d1f']];

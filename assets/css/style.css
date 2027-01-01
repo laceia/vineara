@@ -728,3 +728,35 @@ html.theme-animating{transition:none}
 html.theme-animating *,html.theme-animating *::before,html.theme-animating *::after{
 transition:none!important}
 }
+
+/* ===== v12: mobile smoothness (owner video: stutter) =====
+   Cause: 30 @property colour vars + universal-element transitions repaint
+   the whole page every frame on phone GPUs, plus backdrop blur, falling
+   SVG leaves, firefly drop-shadow layer, sky-orb shadow and img filters.
+   Mobile now: opacity crossfade for photos (compositor only) + background/
+   colour melt on large surfaces only. Desktop keeps the v11 full melt. */
+@media(max-width:900px){
+ .leaf-fall{display:none!important}
+ body::after{display:none!important}
+ .sky-orb{display:none!important}
+ .site-header,.hero-badge,.btn-glass,.hero-copy{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .hero-badge{background:rgba(10,46,26,.55)}
+ .btn-glass{background:rgba(10,46,26,.45)!important}
+ html[data-phase] img{filter:none!important}
+ img{transition:none}
+ .card,.tool-card,.cat-card{contain:paint}
+ html.theme-animating{transition:none!important}
+ html.theme-animating *,html.theme-animating *::before,html.theme-animating *::after{transition:none!important}
+ html.theme-animating body,html.theme-animating .site-header,html.theme-animating .site-footer,
+ html.theme-animating main>section,html.theme-animating .card,html.theme-animating .tool-card,
+ html.theme-animating .newsletter,html.theme-animating .toc{
+  transition:background-color 4s ease,color 4s ease,border-color 4s ease!important}
+ html.theme-animating img.paired-layer{transition:opacity 4.5s ease-in-out!important;will-change:opacity}
+ img.paired-layer{transition:opacity 4.5s ease-in-out}
+ .hero img.paired-layer{will-change:auto}
+ html.theme-animating .hero img.paired-layer{will-change:opacity}
+ .lamp-glow,.photo-lamp-glow{transition:opacity 4.5s ease-in-out}
+ .hero-cinematic h1 em,#hero-caption{transition:opacity .8s ease}
+ .reveal{transition:opacity .5s ease}
+ .hero img{animation:none!important}
+}
