@@ -804,3 +804,32 @@ filter:brightness(var(--f-b,1)) saturate(var(--f-s,1)) contrast(var(--f-c,1)) se
 .logo-clone{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:var(--logo-o,0);pointer-events:none}
 html[data-theme] .site-header .brand img.logo-mark{content:normal!important;background:none!important;padding:0!important}
 .hero-cinematic h1 em,#hero-caption,.theme-toggle .tt-icon,.theme-toggle .tt-label{transition:none!important}
+
+/* ===== v14: melt end-step fix (owner: jump at the end; total 3s) =====
+   Causes: ambient animations were paused during melt and resumed abruptly
+   at cleanup; several data-theme rules out-specified the var-driven v13
+   rules and snapped; img filter had its own 4s CSS transition lagging the
+   JS melt; will-change removal repainted. All neutralised: animations run
+   continuously, every colour comes from melted variables, no lagging
+   transitions, cleanup changes nothing visual. */
+html.theme-animating .leaf-fall i,html.theme-animating .leaf-fall i svg,
+html.theme-animating body::after,html.theme-animating .sky-orb,
+html.theme-animating .hero img,html.theme-animating .article-hero img,
+html.theme-animating .lamp-glow i,html.theme-animating .photo-lamp-glow i{animation-play-state:running!important}
+html[data-theme] a{color:var(--link,#14532d)}
+html[data-theme] h1,html[data-theme] h2,html[data-theme] h3{color:var(--heading,#0c3a20)}
+html[data-theme] .brand,html[data-theme] .brand-text{color:var(--brand-ink,#0c3a20)}
+html[data-theme] .brand-text small{color:var(--tagline,#54665a)}
+html[data-theme] .main-nav a{color:var(--nav-ink,#0c3a20)}
+html[data-theme] .theme-toggle{color:var(--toggle-ink,#0c3a20);box-shadow:0 0 18px var(--toggle-glow,transparent)}
+html[data-theme] .card{box-shadow:var(--shadow)}
+html[data-theme] .btn-gold{box-shadow:0 0 20px var(--gold-glow,transparent)}
+html[data-theme] .newsletter{box-shadow:0 0 46px var(--news-glow,transparent)}
+html[data-theme] a.btn:not(.btn-gold):not(.btn-light){color:var(--btn-ink,#fff)}
+html[data-theme] .card img{filter:none}
+html[data-theme] .leaf-fall i{opacity:var(--leaf-o,.55)}
+img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.hero-dots i{transition:width 1.5s ease,background-color 1.5s ease}
+html:not(.theme-animating) img.paired-layer{will-change:opacity}
+.brand.light .logo-mark{content:url("../img/logo-mark-light.png");background:none;padding:0}
+html[data-theme] .site-header .brand img.logo-mark{content:normal!important;background:none!important;padding:0!important}

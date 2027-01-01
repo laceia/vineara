@@ -59,7 +59,7 @@ function paint(state){
  var s=state.c['--shadow-c'];
  root.style.setProperty('--shadow','0 14px 36px rgba('+Math.round(s[0])+','+Math.round(s[1])+','+Math.round(s[2])+','+s[3].toFixed(3)+')');
 }
-function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function ease(t){return .5-.5*Math.cos(Math.PI*t);} /* easeInOutSine: gentle tail, no end step */
 /* text swaps fade out/in across the melt midpoint — never a hard swap */
 var textJobs=[];
 function queueText(el,text){if(el&&text&&el.textContent!==text)textJobs.push({el:el,text:text,done:false});}
@@ -67,7 +67,7 @@ function meltTo(phase,instant){
  var target=palette(phase);
  if(instant||reducedMotion||!cur){cur=target;paint(cur);
   textJobs.forEach(function(j){j.el.textContent=j.text;j.el.style.opacity='';});textJobs=[];return;}
- var from=JSON.parse(JSON.stringify(cur)),start=null,DUR=5000;
+ var from=JSON.parse(JSON.stringify(cur)),start=null,DUR=3000;
  root.classList.add('theme-animating');
  if(rafId)cancelAnimationFrame(rafId);
  function frame(ts){if(!start)start=ts;var t=Math.min(1,(ts-start)/DUR),e=ease(t),k,i;
@@ -79,8 +79,10 @@ function meltTo(phase,instant){
   textJobs.forEach(function(j){j.el.style.opacity=op.toFixed(3);
    if(t>=.5&&!j.done){j.el.textContent=j.text;j.done=true;}});
   if(t<1){rafId=requestAnimationFrame(frame);}
-  else{rafId=null;root.classList.remove('theme-animating');
-   textJobs.forEach(function(j){j.el.style.opacity='';});textJobs=[];}
+  else{cur=target;paint(cur);rafId=null;
+   textJobs.forEach(function(j){j.el.style.opacity='1';});
+   requestAnimationFrame(function(){root.classList.remove('theme-animating');
+    textJobs.forEach(function(j){j.el.style.opacity='';});textJobs=[];});}
  }
  rafId=requestAnimationFrame(frame);
 }
