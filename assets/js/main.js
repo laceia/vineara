@@ -70,11 +70,18 @@ document.querySelectorAll('.theme-toggle').forEach(function(b){
 apply(root.getAttribute('data-phase')||autoPhase());
 setInterval(function(){apply(effective());},60000);
 var navBtn=document.querySelector('.nav-toggle');
-if(navBtn)navBtn.addEventListener('click',function(){
-  var n=document.querySelector('.main-nav');
-  var open=n.classList.toggle('open');
-  this.setAttribute('aria-expanded',open);
-});
+if(navBtn){
+  var closeNav=function(){document.querySelector('.main-nav').classList.remove('open');
+    navBtn.setAttribute('aria-expanded','false');navBtn.setAttribute('aria-label','Open menu');};
+  navBtn.addEventListener('click',function(){
+    var n=document.querySelector('.main-nav');
+    var open=n.classList.toggle('open');
+    this.setAttribute('aria-expanded',open);
+    this.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+  document.querySelectorAll('.main-nav a').forEach(function(a){a.addEventListener('click',closeNav);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeNav();});
+}
 var form=document.querySelector('#newsletter-form');
 if(form)form.addEventListener('submit',function(e){
   e.preventDefault();
@@ -353,6 +360,7 @@ if(petList){
       return '<li><strong>'+pl[0]+'</strong><br><span class="tag '+(pl[1]?'safe">Safer for pets':'unsafe">Keep away from pets')+'</span></li>';
     }).join('')||'<li>No match — try another name, and verify with the ASPCA database.</li>';
   }
+  document.querySelector('#pet-form').addEventListener('submit',function(e){e.preventDefault();render();});
   document.querySelector('#p-filter').addEventListener('change',render);
   document.querySelector('#p-search').addEventListener('input',render);
   render();
