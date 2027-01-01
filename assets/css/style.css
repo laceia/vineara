@@ -1069,3 +1069,17 @@ html[data-phase="night"] .hero .sky .moon{opacity:1}
 .hero .sky-orb{display:none!important}
 @media(max-width:700px){.hero .sky{top:14px;right:14px;width:50px;height:50px}}
 @media(prefers-reduced-motion:reduce){.hero .sky .sun,.hero .sky .moon{transition:none}}
+
+/* ===== v26: real sky hero (owner: where is the sky?) =====
+   New paired hero: flower-lined garden path under a visible blue sky,
+   four lantern posts off by day / glowing by night, same positions.
+   Sun/moon now small and soft, sitting in the sky area top-right. */
+.hero-cinematic .hero-bg{object-position:center 24%}
+.hero .sky{top:26px;right:7%;width:40px;height:40px}
+.hero .sky .sun{background:radial-gradient(circle at 45% 42%,#fffef4 0,#fff6c4 42%,#ffe27a 72%,rgba(255,205,80,.85) 100%);box-shadow:0 0 26px 12px rgba(255,226,130,.55),0 0 70px 34px rgba(255,214,110,.25)}
+.hero .sky .moon{background:radial-gradient(circle at 40% 36%,#ffffff 0,#f2f5ff 48%,#d3def4 80%,#b4c4e4 100%);box-shadow:0 0 24px 10px rgba(200,218,255,.45),0 0 64px 30px rgba(160,190,255,.20),inset -8px -6px 0 rgba(120,145,205,.30)}
+html[data-phase="sunset"] .hero .sky .sun{transform:translateY(14px)}
+@media(max-width:700px){
+ .hero-cinematic .hero-bg{object-position:center 20%}
+ .hero .sky{top:18px;right:10%;width:32px;height:32px}
+}

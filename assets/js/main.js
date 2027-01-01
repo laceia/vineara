@@ -156,7 +156,7 @@ function apply(phase){
   root.setAttribute('data-theme',phase==='night'?'dark':'light');
   var dark=phase==='night';
   queueText(document.querySelector('#hero-caption'),
-    {morning:'Garden Arch \u00B7 Morning',afternoon:'Garden Arch \u00B7 Afternoon',sunset:'Garden Arch \u00B7 Golden Hour',night:'Garden Arch \u00B7 Lanterns Lit'}[phase]);
+    {morning:'Garden Path \u00B7 Morning',afternoon:'Garden Path \u00B7 Afternoon',sunset:'Garden Path \u00B7 Golden Hour',night:'Garden Path \u00B7 Lanterns Lit'}[phase]);
   var dots=document.querySelectorAll('.hero-dots i');var di={morning:0,afternoon:1,sunset:2,night:3}[phase];
   dots.forEach(function(d,i){d.classList.toggle('on',i===di);});
   queueText(document.querySelector('.hero-cinematic h1 em'),
