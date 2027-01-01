@@ -8,7 +8,7 @@ var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---- v13 melt engine: interpolate every colour/opacity per frame ---- */
 var BASE={'--green':'#14532d','--deep':'#0c3a20','--leaf':'#43a047','--gold':'#c9a227','--gold-soft':'#e6c85a',
 '--bg':'#f4f8e8','--paper':'#fffdf4','--cream':'#faf6ec','--card':'#ffffff','--ink':'#1d2f24','--muted':'#54665a',
-'--line':'#dce5c8','--header':'rgba(255,253,244,.92)','--nav-bg':'#fffdf4','--hero-ink':'#ffffff','--hero-sub':'#f2f8e9',
+'--line':'#dce5c8','--header':'#fffdf4','--nav-bg':'#fffdf4','--hero-ink':'#ffffff','--hero-sub':'#f2f8e9',
 '--panel':'rgba(10,46,26,.55)','--eyebrow':'#7c6108','--btn-bg':'#14532d','--btn-ink':'#ffffff','--btn-hover':'#0c3a20',
 '--footer-bg':'#0c3a20','--footer-ink':'#dcead9','--glow':'rgba(255,190,70,0)','--ray':'rgba(255,236,160,.55)',
 '--phase-tint':'rgba(255,238,170,.2)','--phase-deep':'rgba(70,130,60,.1)','--news-1':'#0c3a20','--news-2':'#14532d','--news-3':'#1d6a3a',
@@ -27,7 +27,7 @@ afternoon:{c:{'--bg':'#e8f3dc','--paper':'#fffdf2','--cream':'#f4efdc','--ray':'
  '--orb-1':'#ffffff','--orb-2':'#fff3b0','--orb-glow':'rgba(255,246,180,.55)'},
  n:{'--f-b':1.10,'--f-s':1.10,'--f-c':1.03,'--f-sepia':0,'--f-hue':0}},
 sunset:{c:{'--bg':'#f7e8cf','--paper':'#fdf3df','--cream':'#f9ead2','--card':'#fffaf0','--ink':'#33291c','--muted':'#6d5b43',
- '--line':'#e8d3ac','--header':'rgba(253,243,223,.93)','--nav-bg':'#fdf3df','--eyebrow':'#8a5a10','--ray':'rgba(255,170,80,.55)',
+ '--line':'#e8d3ac','--header':'#fdf3df','--nav-bg':'#fdf3df','--eyebrow':'#8a5a10','--ray':'rgba(255,170,80,.55)',
  '--glow':'rgba(255,140,60,.28)','--phase-tint':'rgba(255,150,60,.3)','--phase-deep':'rgba(120,50,20,.18)',
  '--heading':'#3a2a14','--link':'#8a5a10','--nav-ink':'#3a2a14','--brand-ink':'#3a2a14','--tagline':'#8a5a10','--toggle-ink':'#8a5a10',
  '--shadow-c':'rgba(150,90,30,.2)','--scrim-a':'rgba(43,22,4,.66)','--scrim-b':'rgba(43,22,4,.38)','--scrim-c':'rgba(43,22,4,.04)','--scrim-d':'rgba(30,14,2,.75)',
@@ -35,7 +35,7 @@ sunset:{c:{'--bg':'#f7e8cf','--paper':'#fdf3df','--cream':'#f9ead2','--card':'#f
  '--leaf-a':'#e6c85a','--leaf-b':'#b8860b'},
  n:{'--night-o':.55,'--lamp-o':.35,'--photo-lamp-o':.45,'--f-b':1,'--f-s':1.15,'--f-c':1.04,'--f-sepia':.18,'--f-hue':-8}},
 night:{c:{'--bg':'#06180f','--paper':'#0a2417','--cream':'#0d2b1b','--card':'#102e1e','--ink':'#eef6e6','--muted':'#b9cdb4',
- '--line':'#1f4630','--header':'rgba(6,24,15,.92)','--nav-bg':'#0a2417','--panel':'rgba(4,20,12,.62)','--eyebrow':'#e6c85a',
+ '--line':'#1f4630','--header':'#06180f','--nav-bg':'#0a2417','--panel':'rgba(4,20,12,.62)','--eyebrow':'#e6c85a',
  '--btn-bg':'#e6c85a','--btn-ink':'#231a00','--btn-hover':'#f2d67c','--footer-bg':'#04120a','--footer-ink':'#cfe3c8',
  '--glow':'rgba(255,190,70,.5)','--ray':'rgba(255,236,160,0)','--phase-tint':'rgba(70,110,200,.26)','--phase-deep':'rgba(4,10,40,.34)',
  '--news-1':'#04120a','--news-2':'#0a2e1a','--news-3':'#123d24','--heading':'#f4ecd2','--link':'#a8dba8','--nav-ink':'#eef6e6',
@@ -156,7 +156,7 @@ function apply(phase){
   root.setAttribute('data-theme',phase==='night'?'dark':'light');
   var dark=phase==='night';
   queueText(document.querySelector('#hero-caption'),
-    {morning:'The Garden Arch \u00B7 Morning Light',afternoon:'The Garden Arch \u00B7 Afternoon Sun',sunset:'The Garden Arch \u00B7 Golden Hour',night:'The Garden Arch \u00B7 Lanterns Lit'}[phase]);
+    {morning:'Garden Arch \u00B7 Morning',afternoon:'Garden Arch \u00B7 Afternoon',sunset:'Garden Arch \u00B7 Golden Hour',night:'Garden Arch \u00B7 Lanterns Lit'}[phase]);
   var dots=document.querySelectorAll('.hero-dots i');var di={morning:0,afternoon:1,sunset:2,night:3}[phase];
   dots.forEach(function(d,i){d.classList.toggle('on',i===di);});
   queueText(document.querySelector('.hero-cinematic h1 em'),

@@ -940,3 +940,22 @@ html[data-theme="dark"]{--heading:#f4ecd2;--link:#a8dba8;--nav-ink:#eef6e6;
  html.melt-css h2,html.melt-css h3,html.melt-css a,html.melt-css .btn,
  img.paired-layer,.lamp-glow,.photo-lamp-glow,.logo-clone,.hero-dots i{transition:none!important}
 }
+
+/* ===== v18: homepage/header fixes (owner screenshots) =====
+   1) v13 html[data-theme] h1{color:var(--heading)} out-specified the hero
+      rule, making day headline dark green on photo. Hero text now cream.
+   2) Header was rgba .92 + no mobile blur = text bled through. Solid now.
+   3) Caption truncated; shorter text + flex fit. 4) scroll offset. */
+html{scroll-padding-top:96px}
+section[id],.card,.tool-panel,.toc{scroll-margin-top:96px}
+.site-header{background:var(--nav-bg);box-shadow:0 4px 18px rgba(12,58,32,.14);z-index:60}
+html[data-theme] .hero-cinematic h1{color:#fffdf4}
+html[data-theme] .hero-cinematic h1 em{color:#ffe9a8}
+html[data-theme] .hero-cinematic .hero-sub{color:#f6fbef}
+.hero-caption{flex:1 1 auto;min-width:0;text-align:right}
+.hero-dots{flex:none}
+@media(max-width:700px){
+ .hero-caption{font-size:.62rem;letter-spacing:.08em}
+ .hero-dots i{width:14px}.hero-dots i.on{width:22px}
+ .hero-foot{gap:10px}
+}
