@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var h=new Date().getHours();var p=h>=5&&h<11?'morning':h>=11&&h<17?'afternoon':h>=17&&h<20?'sunset':'night';try{var m=sessionStorage.getItem('vineara-manual');if(m==='night')p='night';else if(m==='day'&&p==='night')p='afternoon';}catch(e){}var d=document.documentElement;d.setAttribute('data-phase',p);d.setAttribute('data-theme',p==='night'?'dark':'light');})();</script>
+<script>(function(){var h=new Date().getHours();var p=h>=5&&h<11?'morning':h>=11&&h<17?'afternoon':h>=17&&h<20?'sunset':'night';try{var m=sessionStorage.getItem('vineara-manual');if(m==='night')p='night';else if(m==='day'&&(p==='night'||p==='sunset'))p='afternoon';}catch(e){}var d=document.documentElement;d.setAttribute('data-phase',p);d.setAttribute('data-theme',p==='night'?'dark':'light');})();</script>
 <title>Page not found | VINEARA</title>
 <meta name="description" content="The page you are looking for could not be found on Vineara.">
 <link rel="canonical" href="https://laceia.github.io/vineara/404.html">
@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20270101c">
+<link rel="stylesheet" href="assets/css/style.css?v=20270101d">
 </head>
 <body>
 <header class="site-header"><div class="wrap header-in">
@@ -38,5 +38,5 @@
 <div><h3>Follow along</h3><p>Save our guides on Pinterest and grow with us, one leaf at a time.</p>
 <p><a class="btn btn-gold" href="https://www.pinterest.com/vineara" rel="noopener">Follow on Pinterest</a></p></div>
 </div><div class="wrap footer-base">© 2027 VINEARA · Bloom Daily · Made for gardeners everywhere.</div></footer>
-<script src="assets/js/main.js?v=20270101c"></script>
+<script src="assets/js/main.js?v=20270101d"></script>
 </body></html>

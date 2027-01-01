@@ -452,3 +452,8 @@ html[data-theme="dark"] .brand .logo-mark,.brand.light .logo-mark{background:#fa
 .brand-text small{letter-spacing:.22em}
 @media(max-width:640px){.logo-mark{height:38px}}
 @media(max-width:420px){.logo-mark{height:34px}}
+
+/* v6 effective-theme guard: manual Day = lamps off, even at night clock */
+html[data-theme="light"][data-phase="morning"] .lamp-glow,html[data-theme="light"][data-phase="afternoon"] .lamp-glow,
+html[data-theme="light"][data-phase="morning"] .photo-lamp-glow,html[data-theme="light"][data-phase="afternoon"] .photo-lamp-glow{opacity:0!important}
+html[data-theme="light"] body::after{content:none!important}

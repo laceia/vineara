@@ -1,6 +1,9 @@
 (function(){
 var root=document.documentElement;
 function autoPhase(){var h=new Date().getHours();return h>=5&&h<11?'morning':h>=11&&h<17?'afternoon':h>=17&&h<20?'sunset':'night';}
+function dayPhase(){var p=autoPhase();return (p==='night'||p==='sunset')?'afternoon':p;}
+function effective(){var m=null;try{m=sessionStorage.getItem('vineara-manual');}catch(e){}
+  if(m==='night')return 'night';if(m==='day')return dayPhase();return autoPhase();}
 function apply(phase){
   root.setAttribute('data-phase',phase);
   root.setAttribute('data-theme',phase==='night'?'dark':'light');
@@ -18,14 +21,11 @@ document.querySelectorAll('.theme-toggle').forEach(function(b){
   b.addEventListener('click',function(){
     var night=root.getAttribute('data-phase')==='night';
     try{sessionStorage.setItem('vineara-manual',night?'day':'night');}catch(e){}
-    apply(night?(autoPhase()==='night'?'afternoon':autoPhase()):'night');
+    apply(night?dayPhase():'night');
   });
 });
 apply(root.getAttribute('data-phase')||autoPhase());
-setInterval(function(){
-  var manual=null;try{manual=sessionStorage.getItem('vineara-manual');}catch(e){}
-  if(!manual)apply(autoPhase());
-},60000);
+setInterval(function(){apply(effective());},60000);
 var navBtn=document.querySelector('.nav-toggle');
 if(navBtn)navBtn.addEventListener('click',function(){
   var n=document.querySelector('.main-nav');
@@ -225,7 +225,6 @@ hero.appendChild(layer);
 var lamps={
  'indoor-plants.jpg':[[45,22,190]],
  'hero.jpg':[[43,42,190]],
- 'balcony.jpg':[[24,41,90],[52,26,80],[61,32,90],[67,37,90],[75,39,90],[64,48,110],[79,59,110]],
  'garden-night.jpg':[[50,73,170],[76,57,130]]
 };
 document.querySelectorAll('img').forEach(function(img){
