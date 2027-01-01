@@ -210,7 +210,7 @@ var layer=document.createElement('div');
 layer.className='lamp-glow';layer.setAttribute('aria-hidden','true');
 /* positions matched to lanterns in garden-night.jpg: left path, right path,
    centre-left, centre-right, gazebo */
-[[33,71],[83,74],[41,55],[68,59],[56,34]].forEach(function(pos){
+[[50,73],[76,57]].forEach(function(pos){
   var s=document.createElement('i');
   s.style.left=pos[0]+'%';s.style.top=pos[1]+'%';
   layer.appendChild(s);
@@ -223,10 +223,10 @@ hero.appendChild(layer);
    Positions mapped to lamp locations in each photo (percent of frame). */
 (function(){
 var lamps={
- 'indoor-plants.jpg':[[56,30,180]],
- 'hero.jpg':[[69,28,180]],
- 'balcony.jpg':[[58,13,80],[68,17,80],[76,22,80]],
- 'garden-night.jpg':[[33,71,130],[83,74,130],[41,55,100],[68,59,100],[56,34,120]]
+ 'indoor-plants.jpg':[[45,22,190]],
+ 'hero.jpg':[[43,42,190]],
+ 'balcony.jpg':[[24,41,90],[52,26,80],[61,32,90],[67,37,90],[75,39,90],[64,48,110],[79,59,110]],
+ 'garden-night.jpg':[[50,73,170],[76,57,130]]
 };
 document.querySelectorAll('img').forEach(function(img){
   var name=(img.getAttribute('src')||'').split('/').pop();
