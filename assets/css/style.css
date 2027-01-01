@@ -1003,3 +1003,31 @@ html[data-theme] .inspire a.btn:hover,html[data-theme] .inspire a.btn:focus-visi
  .inspire p{margin:10px 0}
  .section.alt:has(.inspire){padding:36px 0}
 }
+
+/* ===== v22: clear Garden sounds button (owner: purpose was unclear) =====
+   Speaker icon + visible label on every screen; slash = off, waves +
+   green fill + dot = on. Mobile shows short "Sounds" so header fits. */
+.sound-toggle{gap:6px;padding:8px 14px}
+.sound-toggle .st-icon{flex:none;display:block}
+.sound-toggle .st-short{display:none}
+.sound-toggle .st-wave{display:none}
+.sound-toggle .st-dot{display:none;width:7px;height:7px;border-radius:50%;background:#7ee2a0;flex:none}
+.sound-toggle[aria-pressed="true"]{background:linear-gradient(180deg,#1d7a43,#145c31);color:#ffffff;border-color:#145c31}
+.sound-toggle[aria-pressed="true"] .st-wave{display:block}
+.sound-toggle[aria-pressed="true"] .st-slash{display:none}
+.sound-toggle[aria-pressed="true"] .st-dot{display:block}
+@media(max-width:900px){
+ .sound-toggle .st-full{display:none}
+ .sound-toggle .st-short{display:inline}
+}
+@media(max-width:700px){
+ .sound-toggle{width:auto;padding:0 12px}
+ .header-actions{gap:6px}
+ .brand{gap:8px}
+ .logo-mark{height:34px}
+ .brand-text{font-size:.98rem}
+}
+@media(max-width:380px){
+ .brand-text small{display:none}
+ .sound-toggle{padding:0 10px}
+}

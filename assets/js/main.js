@@ -262,55 +262,120 @@ if(!reduced&&window.innerWidth>=900){
   document.body.appendChild(layer);
 }
 
-/* Garden sounds: synthesized breeze + soft birdsong, OFF until tapped. */
+/* Garden sounds v22: clear speaker button + synthesized garden ambience.
+   Day: soft birdsong phrases. Night: gentle crickets. Always: quiet
+   wind through leaves + distant water. No audio files, OFF by default. */
 var actions=document.querySelector('.header-actions');
-if(actions&&window.AudioContext){
+var AC=window.AudioContext||window.webkitAudioContext;
+if(actions&&AC){
   var btn=document.createElement('button');
   btn.className='sound-toggle';btn.type='button';
   btn.setAttribute('aria-pressed','false');
   btn.setAttribute('aria-label','Turn garden sounds on');
-  btn.innerHTML='<span aria-hidden="true">\uD83C\uDF3F</span><span class="st-label">Garden sounds</span>';
+  btn.title='Garden sounds: birds, breeze and water';
+  btn.innerHTML='<svg class="st-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">'
+    +'<path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5H4z" fill="currentColor"/>'
+    +'<path class="st-wave" d="M15 9.2a4 4 0 0 1 0 5.6M17.4 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+    +'<path class="st-slash" d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+    +'</svg><span class="st-label st-full">Garden sounds</span><span class="st-label st-short">Sounds</span><span class="st-dot" aria-hidden="true"></span>';
   actions.insertBefore(btn,actions.firstChild);
-  var ctx=null,master=null,chirpTimer=null;
-  function chirp(){
-    if(!ctx)return;
-    var t=ctx.currentTime+0.05;
-    var osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.type='sine';
-    var base=2400+Math.random()*900;
-    osc.frequency.setValueAtTime(base,t);
-    osc.frequency.exponentialRampToValueAtTime(base*1.35,t+0.09);
-    osc.frequency.exponentialRampToValueAtTime(base*0.92,t+0.2);
-    gain.gain.setValueAtTime(0,t);
-    gain.gain.linearRampToValueAtTime(0.035,t+0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001,t+0.28);
-    osc.connect(gain);gain.connect(master);
-    osc.start(t);osc.stop(t+0.32);
-    chirpTimer=setTimeout(chirp,2600+Math.random()*5200);
+  var ctx=null,master=null,timers=[],nodes=[],playing=false;
+  function isNight(){
+    var el=document.documentElement;
+    return el.getAttribute('data-theme')==='dark'||el.getAttribute('data-phase')==='night';
+  }
+  function noiseBuffer(){
+    var len=ctx.sampleRate*4,buffer=ctx.createBuffer(1,len,ctx.sampleRate),d=buffer.getChannelData(0),last=0;
+    for(var i=0;i<len;i++){var w=Math.random()*2-1;last=(last+0.03*w)/1.03;d[i]=last*2.6;}
+    return buffer;
+  }
+  function noiseLayer(buffer,rate,type,freq,q,gain,lfoHz,lfoDepth){
+    var src=ctx.createBufferSource();src.buffer=buffer;src.loop=true;src.playbackRate.value=rate;
+    var f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;
+    var g=ctx.createGain();g.gain.value=gain;
+    var lfo=ctx.createOscillator(),lg=ctx.createGain();
+    lfo.frequency.value=lfoHz;lg.gain.value=lfoDepth;
+    lfo.connect(lg);lg.connect(g.gain);
+    src.connect(f);f.connect(g);g.connect(master);
+    src.start();lfo.start();nodes.push(src,lfo);
+  }
+  function panNode(){
+    if(ctx.createStereoPanner){var p=ctx.createStereoPanner();p.pan.value=Math.random()*1.4-0.7;p.connect(master);return p;}
+    return master;
+  }
+  function birdPhrase(){
+    if(!playing)return;
+    if(!isNight()){
+      var out=panNode(),notes=2+Math.floor(Math.random()*3),t=ctx.currentTime+0.05;
+      var base=2700+Math.random()*1100;
+      for(var n=0;n<notes;n++){
+        var dur=0.11+Math.random()*0.09,f0=base*(0.92+Math.random()*0.25);
+        var osc=ctx.createOscillator(),g=ctx.createGain();
+        osc.type='sine';
+        osc.frequency.setValueAtTime(f0,t);
+        osc.frequency.exponentialRampToValueAtTime(f0*1.28,t+dur*0.45);
+        osc.frequency.exponentialRampToValueAtTime(f0*0.94,t+dur);
+        g.gain.setValueAtTime(0,t);
+        g.gain.linearRampToValueAtTime(0.014,t+dur*0.3);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+        osc.connect(g);g.connect(out);osc.start(t);osc.stop(t+dur+0.03);
+        t+=dur+0.07+Math.random()*0.1;
+      }
+    }
+    timers.push(setTimeout(birdPhrase,4200+Math.random()*6500));
+  }
+  function crickets(){
+    if(!playing)return;
+    if(isNight()){
+      var out=panNode(),t=ctx.currentTime+0.05,pulses=7+Math.floor(Math.random()*6);
+      var freq=4100+Math.random()*500;
+      for(var i=0;i<pulses;i++){
+        var osc=ctx.createOscillator(),g=ctx.createGain(),pt=t+i*0.075;
+        osc.type='sine';osc.frequency.value=freq;
+        g.gain.setValueAtTime(0,pt);
+        g.gain.linearRampToValueAtTime(0.005,pt+0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001,pt+0.055);
+        osc.connect(g);g.connect(out);osc.start(pt);osc.stop(pt+0.07);
+      }
+    }
+    timers.push(setTimeout(crickets,2600+Math.random()*3800));
   }
   function start(){
-    ctx=new AudioContext();
-    master=ctx.createGain();master.gain.value=0.9;master.connect(ctx.destination);
-    var len=ctx.sampleRate*3,buffer=ctx.createBuffer(1,len,ctx.sampleRate),data=buffer.getChannelData(0),last=0;
-    for(var i=0;i<len;i++){var white=Math.random()*2-1;last=(last+0.02*white)/1.02;data[i]=last*3.2;}
-    var breeze=ctx.createBufferSource();breeze.buffer=buffer;breeze.loop=true;
-    var filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=420;
-    var breezeGain=ctx.createGain();breezeGain.gain.value=0.16;
-    var lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
-    lfo.frequency.value=0.07;lfoGain.gain.value=0.07;
-    lfo.connect(lfoGain);lfoGain.connect(breezeGain.gain);
-    breeze.connect(filter);filter.connect(breezeGain);breezeGain.connect(master);
-    breeze.start();lfo.start();
-    chirp();
+    ctx=new AC();
+    if(ctx.state==='suspended')ctx.resume();
+    master=ctx.createGain();master.gain.value=0;
+    var comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-28;comp.ratio.value=4;
+    master.connect(comp);comp.connect(ctx.destination);
+    master.gain.linearRampToValueAtTime(0.55,ctx.currentTime+1.6);
+    var buffer=noiseBuffer();
+    noiseLayer(buffer,1,'bandpass',520,0.45,0.030,0.05,0.013);   /* breeze */
+    noiseLayer(buffer,1.7,'bandpass',3100,0.7,0.0045,0.11,0.0028); /* leaves rustle */
+    noiseLayer(buffer,0.63,'bandpass',950,0.8,0.0075,0.07,0.0025); /* distant water */
+    playing=true;
+    timers.push(setTimeout(birdPhrase,700));
+    timers.push(setTimeout(crickets,1200));
   }
   function stop(){
-    clearTimeout(chirpTimer);
-    if(ctx){ctx.close();ctx=null;master=null;}
+    playing=false;
+    timers.forEach(clearTimeout);timers=[];
+    if(ctx){
+      var c=ctx,m=master;ctx=null;master=null;nodes=[];
+      m.gain.cancelScheduledValues(c.currentTime);
+      m.gain.setValueAtTime(m.gain.value,c.currentTime);
+      m.gain.linearRampToValueAtTime(0,c.currentTime+0.55);
+      setTimeout(function(){c.close();},650);
+    }
   }
+  document.addEventListener('visibilitychange',function(){
+    if(!ctx)return;
+    if(document.hidden)ctx.suspend();
+    else if(playing)ctx.resume();
+  });
   btn.addEventListener('click',function(){
     var on=btn.getAttribute('aria-pressed')==='true';
-    if(on){stop();btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Turn garden sounds on');}
-    else{start();btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Turn garden sounds off');}
+    if(on){stop();btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Turn garden sounds on');btn.title='Garden sounds: birds, breeze and water';}
+    else{start();btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Turn garden sounds off');btn.title='Garden sounds on — tap to stop';}
   });
 }
 })();
