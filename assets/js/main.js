@@ -1,7 +1,10 @@
 (function(){
 var root=document.documentElement;
-function label(){
-  var dark=root.getAttribute('data-theme')==='dark';
+function autoPhase(){var h=new Date().getHours();return h>=5&&h<11?'morning':h>=11&&h<17?'afternoon':h>=17&&h<20?'sunset':'night';}
+function apply(phase){
+  root.setAttribute('data-phase',phase);
+  root.setAttribute('data-theme',phase==='night'?'dark':'light');
+  var dark=phase==='night';
   document.querySelectorAll('.theme-toggle').forEach(function(b){
     b.setAttribute('aria-pressed',dark?'true':'false');
     b.setAttribute('aria-label',dark?'Switch to daylight garden':'Switch to night garden');
@@ -10,15 +13,19 @@ function label(){
     if(text)text.textContent=dark?'Daylight':'Night garden';
   });
 }
+window.__vinearaApplyPhase=apply;
 document.querySelectorAll('.theme-toggle').forEach(function(b){
   b.addEventListener('click',function(){
-    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
-    root.setAttribute('data-theme',next);
-    try{localStorage.setItem('vineara-theme',next);}catch(e){}
-    label();
+    var night=root.getAttribute('data-phase')==='night';
+    try{sessionStorage.setItem('vineara-manual',night?'day':'night');}catch(e){}
+    apply(night?(autoPhase()==='night'?'afternoon':autoPhase()):'night');
   });
 });
-label();
+apply(root.getAttribute('data-phase')||autoPhase());
+setInterval(function(){
+  var manual=null;try{manual=sessionStorage.getItem('vineara-manual');}catch(e){}
+  if(!manual)apply(autoPhase());
+},60000);
 var navBtn=document.querySelector('.nav-toggle');
 if(navBtn)navBtn.addEventListener('click',function(){
   var n=document.querySelector('.main-nav');
@@ -133,5 +140,54 @@ if(actions&&window.AudioContext){
     if(on){stop();btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Turn garden sounds on');}
     else{start();btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Turn garden sounds off');}
   });
+}
+})();
+
+/* Living Garden v2: sky orb, growing sprout, scroll reveal, reading progress */
+(function(){
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var hero=document.querySelector('.hero');
+if(hero){
+  var orb=document.createElement('div');
+  orb.className='sky-orb';orb.setAttribute('aria-hidden','true');
+  hero.appendChild(orb);
+  var copy=hero.querySelector('.hero-copy');
+  if(copy){
+    var sprout=document.createElement('div');
+    sprout.setAttribute('aria-hidden','true');
+    sprout.innerHTML='<svg class="sprout" viewBox="0 0 74 86" fill="none">'
+      +'<path class="stem" d="M37 84 C37 62 37 46 37 30" stroke="#7bc47f" stroke-width="4" stroke-linecap="round"/>'
+      +'<path class="leaf l" d="M37 40 C22 40 12 30 10 16 C24 17 34 26 37 40Z" fill="#43a047"/>'
+      +'<path class="leaf r" d="M37 30 C37 16 46 7 60 5 C59 19 50 28 37 30Z" fill="#66bb6a"/>'
+      +'<ellipse cx="37" cy="84" rx="20" ry="3" fill="rgba(230,200,90,.55)"/></svg>';
+    copy.appendChild(sprout);
+  }
+}
+/* scroll reveal */
+var targets=document.querySelectorAll('.section,.card,.cat-card,.plant-of-day,.newsletter,.inspire,.page-hero');
+if(!reduced&&'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:.12});
+  targets.forEach(function(t){t.classList.add('reveal');io.observe(t);});
+}
+/* reading progress on article pages */
+if(document.querySelector('.article-hero')){
+  var bar=document.createElement('div');
+  bar.className='reading-progress';bar.setAttribute('aria-hidden','true');
+  document.body.appendChild(bar);
+  var ticking=false;
+  function update(){
+    var doc=document.documentElement;
+    var max=doc.scrollHeight-window.innerHeight;
+    bar.style.width=(max>0?Math.min(100,(window.scrollY/max)*100):0)+'%';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(update);}
+  },{passive:true});
+  update();
 }
 })();

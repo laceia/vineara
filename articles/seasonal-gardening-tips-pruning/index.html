@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){try{var t=localStorage.getItem('vineara-theme');if(t!=='dark'&&t!=='light'){var h=new Date().getHours();t=(h>=6&&h<18)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){var h=new Date().getHours();document.documentElement.setAttribute('data-theme',(h>=6&&h<18)?'light':'dark');}})();</script>
+<script>(function(){var h=new Date().getHours();var p=h>=5&&h<11?'morning':h>=11&&h<17?'afternoon':h>=17&&h<20?'sunset':'night';try{var m=sessionStorage.getItem('vineara-manual');if(m==='night')p='night';else if(m==='day'&&p==='night')p='afternoon';}catch(e){}var d=document.documentElement;d.setAttribute('data-phase',p);d.setAttribute('data-theme',p==='night'?'dark':'light');})();</script>
 <title>Seasonal Gardening Tips: Pruning, Feeding and Simple Habits by Season | VINEARA</title>
 <meta name="description" content="A calm seasonal rhythm for pruning, feeding, mulching and tidying, with habits that keep plants healthy without overwork.">
 <link rel="canonical" href="https://laceia.github.io/vineara/articles/seasonal-gardening-tips-pruning/">

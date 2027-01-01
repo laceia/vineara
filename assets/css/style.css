@@ -199,3 +199,113 @@ html[data-theme="dark"] .leaf-fall i{background:linear-gradient(135deg,#e6c85a,#
 50%{transform:translate3d(4vw,52vh,0) rotate(200deg)}
 100%{transform:translate3d(-2vw,108vh,0) rotate(380deg)}}
 @media(max-width:900px){.sound-toggle .st-label{display:none}.sound-toggle{padding:8px 12px}.plant-of-day{padding:26px 22px}}
+
+/* ===== VINEARA Living Garden v2 — four-phase day transformation =====
+   data-phase: morning | afternoon | sunset | night (visitor local time).
+   Every image is re-lit per phase with filters + coloured light overlays,
+   never a plain black filter. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .35s ease both}
+::view-transition-new(root){animation:vt-in .45s ease both}
+@keyframes vt-out{to{opacity:0;transform:translateY(6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+body{animation:page-in .6s ease both}
+@keyframes page-in{from{opacity:0}to{opacity:1}}
+
+/* phase palettes */
+html[data-phase="morning"]{--bg:#eef6e2;--paper:#fffef6;--cream:#f7f3df;--ray:rgba(255,240,170,.65);--glow:transparent;--phase-tint:rgba(255,238,170,.20);--phase-deep:rgba(70,130,60,.10)}
+html[data-phase="afternoon"]{--bg:#e8f3dc;--paper:#fffdf2;--cream:#f4efdc;--ray:rgba(255,250,200,.55);--glow:transparent;--phase-tint:rgba(210,240,255,.14);--phase-deep:rgba(40,110,70,.08)}
+html[data-phase="sunset"]{--bg:#f7e8cf;--paper:#fdf3df;--cream:#f9ead2;--card:#fffaf0;--ink:#33291c;--muted:#6d5b43;--line:#e8d3ac;
+--header:rgba(253,243,223,.93);--nav-bg:#fdf3df;--eyebrow:#8a5a10;--ray:rgba(255,170,80,.55);--glow:rgba(255,140,60,.28);
+--phase-tint:rgba(255,150,60,.30);--phase-deep:rgba(120,50,20,.18);--shadow:0 14px 36px rgba(150,90,30,.20)}
+html[data-phase="night"]{--phase-tint:rgba(70,110,200,.26);--phase-deep:rgba(4,10,40,.34)}
+
+/* every image, re-lit */
+img{transition:filter 1.4s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+html[data-phase="morning"] img{filter:brightness(1.07) saturate(1.10) contrast(1.02) hue-rotate(-4deg)}
+html[data-phase="afternoon"] img{filter:brightness(1.11) saturate(1.14) contrast(1.03)}
+html[data-phase="sunset"] img{filter:brightness(.97) saturate(1.22) contrast(1.06) sepia(.30) hue-rotate(-12deg)}
+html[data-phase="night"] img{filter:brightness(.74) saturate(.84) contrast(1.09) hue-rotate(14deg)}
+/* coloured light wash over photographic containers */
+.card>a,.cat-card,.article-hero,.hero{position:relative}
+.card>a{display:block;overflow:hidden}
+.card>a::after,.cat-card::after,.article-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(160deg,var(--phase-tint),transparent 55%,var(--phase-deep));
+mix-blend-mode:soft-light;transition:background 1.4s ease;z-index:1}
+html[data-phase="night"] .card>a::after,html[data-phase="night"] .cat-card::after,html[data-phase="night"] .article-hero::after{
+background:linear-gradient(160deg,rgba(90,130,230,.34),transparent 50%,rgba(2,8,36,.42));mix-blend-mode:overlay}
+html[data-phase="sunset"] .card>a::after,html[data-phase="sunset"] .cat-card::after,html[data-phase="sunset"] .article-hero::after{
+background:linear-gradient(160deg,rgba(255,160,70,.42),transparent 52%,rgba(110,40,10,.30));mix-blend-mode:soft-light}
+.cat-card span{z-index:2}.article-hero img{position:relative}
+/* hero background follows phase */
+html[data-phase="sunset"] .hero{background-image:url("../img/garden-day.jpg")}
+html[data-phase="night"] .hero{background-image:url("../img/garden-night.jpg")}
+html[data-phase="night"] .hero img{content:url("../img/garden-night.jpg")}
+
+/* sun / moon orb + animated light */
+.sky-orb{position:absolute;z-index:1;width:86px;height:86px;border-radius:50%;pointer-events:none;
+top:9%;right:7%;transition:all 1.6s ease;animation:orb-drift 16s ease-in-out infinite alternate}
+@keyframes orb-drift{from{transform:translateY(0)}to{transform:translateY(14px)}}
+html[data-phase="morning"] .sky-orb{background:radial-gradient(circle,#fff8d6,#ffe98a 55%,rgba(255,220,110,0) 72%);
+box-shadow:0 0 70px 34px rgba(255,232,150,.55)}
+html[data-phase="afternoon"] .sky-orb{top:5%;background:radial-gradient(circle,#ffffff,#fff3b0 52%,rgba(255,240,160,0) 72%);
+box-shadow:0 0 90px 44px rgba(255,246,180,.6)}
+html[data-phase="sunset"] .sky-orb{top:46%;right:10%;width:104px;height:104px;
+background:radial-gradient(circle,#fff1cf,#ffb35c 55%,rgba(255,130,50,0) 74%);
+box-shadow:0 0 90px 46px rgba(255,150,70,.55)}
+html[data-phase="night"] .sky-orb{width:64px;height:64px;background:radial-gradient(circle at 38% 36%,#ffffff,#dbe7ff 58%,#aebfe8);
+box-shadow:0 0 54px 20px rgba(170,195,255,.5),inset -14px -8px 0 rgba(120,145,205,.45)}
+
+/* cinematic hero zoom + wind sway */
+.hero img{animation:kenburns 26s ease-in-out infinite alternate,sway 9s ease-in-out infinite alternate}
+@keyframes kenburns{from{scale:1}to{scale:1.09}}
+.card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(12,58,32,.22)}
+.card:hover img{transform:scale(1.07)}
+.cat-card img{transition:transform .9s cubic-bezier(.22,1,.36,1),filter 1.4s ease}
+.cat-card:hover img{transform:scale(1.10) rotate(.4deg)}
+.inspire img{transition:transform .9s cubic-bezier(.22,1,.36,1),filter 1.4s ease}
+.inspire:hover img{transform:scale(1.025)}
+.btn{transition:transform .35s ease,background .35s ease,box-shadow .35s ease}
+.btn:hover{transform:translateY(-2px)}
+
+/* growing sprout */
+.sprout{width:74px;height:86px;margin-top:14px}
+.sprout .stem{stroke-dasharray:120;stroke-dashoffset:120;animation:grow-stem 3.2s ease forwards .4s}
+.sprout .leaf{transform-origin:37px 34px;transform:scale(0);animation:grow-leaf 1.4s cubic-bezier(.34,1.56,.64,1) forwards}
+.sprout .leaf.l{animation-delay:2.1s}.sprout .leaf.r{animation-delay:2.5s;transform-origin:37px 26px}
+@keyframes grow-stem{to{stroke-dashoffset:0}}
+@keyframes grow-leaf{to{transform:scale(1)}}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* each homepage section visually distinct */
+.section{position:relative}
+.section .section-head h2::after{content:"";display:block;width:64px;height:3px;margin-top:10px;border-radius:3px;
+background:linear-gradient(90deg,var(--gold),transparent)}
+.section.alt{background:
+radial-gradient(520px 240px at 96% 0%,var(--phase-tint),transparent 65%),
+linear-gradient(180deg,color-mix(in srgb,var(--cream) 86%,transparent),transparent)}
+.plant-of-day{border-radius:26px 26px 26px 90px}
+.newsletter{border-radius:90px 28px 90px 28px}
+.inspire img{border-radius:120px 24px 120px 24px}
+
+/* article reading experience */
+.reading-progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:60;
+background:linear-gradient(90deg,var(--leaf),var(--gold));box-shadow:0 0 10px rgba(201,162,39,.6)}
+.prose{font-size:1.08rem}
+.prose>p:first-of-type::first-letter{font-family:"Playfair Display",serif;font-size:3.1em;float:left;
+line-height:.86;padding:4px 12px 0 0;color:var(--green)}
+html[data-theme="dark"] .prose>p:first-of-type::first-letter{color:var(--gold-soft)}
+.toc{position:relative}
+.toc a{display:block;padding:3px 0}
+.article-hero{overflow:hidden;border-radius:24px}
+.article-hero img{animation:kenburns 30s ease-in-out infinite alternate}
+
+@media(prefers-reduced-motion:reduce){
+.reveal{opacity:1;transform:none}
+.hero img,.article-hero img,.sky-orb{animation:none!important}
+.sprout .stem{stroke-dashoffset:0}.sprout .leaf{transform:scale(1)}
+}
