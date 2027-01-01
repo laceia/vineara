@@ -376,3 +376,14 @@ animation:lamp-flicker 3.6s ease-in-out infinite alternate}
 html[data-phase="night"] .lamp-host::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
 background:linear-gradient(100deg,rgba(60,90,180,.30),transparent 42%);mix-blend-mode:overlay}
 @media(prefers-reduced-motion:reduce){.leaf-fall{display:none}.photo-lamp-glow i{animation:none}}
+
+/* Logo #12 lockup: green tile + bold sans VINEARA, — Bloom Daily — */
+.logo-mark{width:44px;height:44px;filter:drop-shadow(0 3px 8px rgba(9,61,29,.35))}
+.brand-text{font-family:Inter,sans-serif;font-weight:800;letter-spacing:.05em;font-size:1.28rem;color:#123d22}
+html[data-theme="dark"] .brand-text{color:#f4ecd2}
+.brand-text small{display:flex;align-items:center;gap:7px;font-weight:600;letter-spacing:.14em;font-size:.66rem;color:#2e7d46;text-transform:none;margin-top:4px}
+.brand-text small::before,.brand-text small::after{content:"";height:1.5px;width:16px;background:currentColor;opacity:.75;border-radius:2px}
+html[data-theme="dark"] .brand-text small{color:#9fd3a8}
+.brand.light .brand-text{color:#fff}
+.brand.light .brand-text small{color:#bfe3c6}
+@media(max-width:640px){.logo-mark{width:38px;height:38px}.brand-text{font-size:1.08rem}.brand-text small{font-size:.6rem}.brand-text small::before,.brand-text small::after{width:11px}}
