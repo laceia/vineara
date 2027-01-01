@@ -52,6 +52,12 @@ function parseCol(s){if(s[0]==='#'){var h=s.slice(1);if(h.length===3)h=h.split('
 function palette(phase){var c={},n={},k;for(k in BASE)c[k]=parseCol(BASE[k]);for(k in NUM)n[k]=NUM[k];
  var p=PAL[phase];for(k in p.c)c[k]=parseCol(p.c[k]);for(k in p.n)n[k]=p.n[k];return{c:c,n:n};}
 var cur=null,rafId=null;
+/* v17: mobile melt is CSS-only. Per-frame JS interpolation of 54 colour
+   variables forced a full-page style recalc + repaint every frame and
+   stuttered on phones. On <=900px the browser now does the work itself:
+   GPU opacity crossfade for paired photos + one 2s background/color
+   transition on large surfaces (see style.css v17). No rAF, no paint(). */
+var mobileMelt=window.matchMedia('(max-width:900px)');
 function paint(state){
  /* fractional rgb: integer rounding made visible 1-unit steps near the end */
  for(var k in state.c){var v=state.c[k];
@@ -69,6 +75,24 @@ var textJobs=[];
 function queueText(el,text){if(el&&text&&el.textContent!==text)textJobs.push({el:el,text:text,done:false});}
 function meltTo(phase,instant){
  var target=palette(phase);
+ if(mobileMelt.matches){
+  /* Drop any inline variables painted by the desktop engine (e.g. after
+     a resize/rotation) so stylesheet phase variables drive the colours;
+     the CSS transitions then animate computed values over exactly 2s.
+     Nothing is cleaned up at the end, so there is no end step. */
+  if(rafId){cancelAnimationFrame(rafId);rafId=null;}
+  for(var k in BASE)root.style.removeProperty(k);
+  for(var k2 in NUM)root.style.removeProperty(k2);
+  root.style.removeProperty('--shadow');
+  cur=target;
+  var jobs=textJobs;textJobs=[];
+  if(instant||reducedMotion){jobs.forEach(function(j){j.el.textContent=j.text;j.el.style.opacity='1';});return;}
+  jobs.forEach(function(j){
+   j.el.style.transition='opacity .9s ease-in-out';j.el.style.opacity='0';
+   setTimeout(function(){j.el.textContent=j.text;j.el.style.opacity='1';},950);
+  });
+  return;
+ }
  if(instant||reducedMotion||!cur){cur=target;paint(cur);
   textJobs.forEach(function(j){j.el.textContent=j.text;j.el.style.opacity='1';});textJobs=[];return;}
  var from=JSON.parse(JSON.stringify(cur)),last=null,elapsed=0,DUR=2000;
@@ -126,6 +150,8 @@ document.querySelectorAll('.site-header .brand img.logo-mark').forEach(function(
 var lastPhase=null,firstApply=true;
 function apply(phase){
   var changed=phase!==lastPhase;lastPhase=phase;
+  /* transition rules must be live BEFORE the phase attribute changes */
+  if(mobileMelt.matches)root.classList.add('melt-css');
   root.setAttribute('data-phase',phase);
   root.setAttribute('data-theme',phase==='night'?'dark':'light');
   var dark=phase==='night';

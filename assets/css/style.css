@@ -862,3 +862,81 @@ html.theme-animating .lamp-glow i,html.theme-animating .photo-lamp-glow i{animat
  .hero-cinematic .hero-copy .btn{width:auto;padding:12px 20px;font-size:.92rem}
  .hero-caption{font-size:.64rem;letter-spacing:.09em}
 }
+
+/* ===== v17: radical mobile smoothness (owner: still stuttering) =====
+   Mobile no longer runs the JS per-frame colour interpolation at all.
+   The browser does exactly two cheap jobs over exactly 2s ease-in-out:
+   (1) GPU opacity crossfade of paired day/night photos + lamp glow,
+   (2) background-color/color/border-color on large surfaces only.
+   No filters, shadows animating, blur, leaves, fireflies or orb.
+   First: define every variable the desktop engine used to paint inline,
+   so stylesheet phase values are complete when inline vars are absent. */
+:root{--heading:#0c3a20;--link:#14532d;--nav-ink:#0c3a20;--brand-ink:#0c3a20;
+--tagline:#54665a;--toggle-ink:#0c3a20;--toggle-glow:transparent;--gold-glow:transparent;
+--news-glow:transparent;--tool-result:rgba(20,83,45,.08);--safe:#1d7a3f;--unsafe:#b3261e;
+--leaf-a:#7bc47f;--leaf-b:#2e7d32;--scrim-a:rgba(5,32,17,.72);--scrim-b:rgba(5,32,17,.48);
+--scrim-c:rgba(5,32,17,.05);--scrim-d:rgba(4,24,13,.78);
+--wash-a:rgba(255,238,170,.2);--wash-b:rgba(70,130,60,.1)}
+html[data-phase="sunset"]{--heading:#3a2a14;--link:#8a5a10;--nav-ink:#3a2a14;
+--brand-ink:#3a2a14;--tagline:#8a5a10;--toggle-ink:#8a5a10;
+--scrim-a:rgba(43,22,4,.66);--scrim-b:rgba(43,22,4,.38);--scrim-c:rgba(43,22,4,.04);
+--scrim-d:rgba(30,14,2,.75);--wash-a:rgba(255,165,75,.3);--wash-b:rgba(110,45,12,.2)}
+html[data-theme="dark"]{--heading:#f4ecd2;--link:#a8dba8;--nav-ink:#eef6e6;
+--brand-ink:#f4ecd2;--tagline:#9fd3a8;--toggle-ink:#ffe9a3;
+--toggle-glow:rgba(255,190,70,.35);--gold-glow:rgba(255,190,70,.45);
+--news-glow:rgba(255,190,70,.16);--tool-result:rgba(230,200,90,.13);
+--safe:#9fe3b0;--unsafe:#ffb3a7;--leaf-a:#e6c85a;--leaf-b:#8a6d12;
+--scrim-a:rgba(2,14,24,.78);--scrim-b:rgba(2,20,26,.52);--scrim-c:rgba(2,14,24,.08);
+--scrim-d:rgba(1,10,16,.85);--wash-a:rgba(90,130,230,.22);--wash-b:rgba(2,8,36,.3)}
+@media(max-width:900px){
+ /* flat background: gradients cannot transition and snapped; one colour can */
+ body{background:var(--bg)}
+ body::before{display:none}
+ .section.alt{background:var(--cream)}
+ .plant-of-day{background:var(--cream)}
+ .newsletter{background:var(--news-2)}
+ /* static shadow, never animated; paint containment per card */
+ .card,.tool-card,.tool-panel,.newsletter,.plant-of-day{box-shadow:0 6px 18px rgba(0,0,0,.12);contain:paint}
+ .hero-cinematic,.paired-wrap{contain:paint}
+ /* blend-mode light washes repaint whole photos: off on mobile */
+ .card>a::after,.cat-card::after,.article-hero::after{display:none}
+ /* static hero scrim (works day and night, never snaps) */
+ .hero-scrim{background:linear-gradient(0deg,rgba(4,24,13,.84) 0%,rgba(4,24,13,.42) 52%,rgba(4,24,13,.08) 78%),linear-gradient(180deg,rgba(4,24,13,.3) 0%,rgba(4,24,13,0) 30%)!important}
+ /* the ONLY transitions on mobile: large surfaces, exactly 2s */
+ html.melt-css body,html.melt-css .site-header,html.melt-css .site-footer,
+ html.melt-css .section.alt,html.melt-css .card,html.melt-css .tool-card,
+ html.melt-css .tool-panel,html.melt-css .newsletter,html.melt-css .toc,
+ html.melt-css .plant-of-day,html.melt-css .main-nav{
+  transition:background-color 2s ease-in-out,color 2s ease-in-out,border-color 2s ease-in-out,opacity .5s ease}
+ html.melt-css h1,html.melt-css h2,html.melt-css h3,html.melt-css a,
+ html.melt-css .brand-text,html.melt-css .brand-text small,html.melt-css .eyebrow{
+  transition:color 2s ease-in-out}
+ html.melt-css .btn,html.melt-css .theme-toggle,html.melt-css .sound-toggle,
+ html.melt-css .nav-toggle,html.melt-css input,html.melt-css select,html.melt-css textarea{
+  transition:background-color 2s ease-in-out,color 2s ease-in-out,border-color 2s ease-in-out}
+ /* photo crossfade: compositor opacity only, exactly 2s, no end cleanup */
+ img.paired-layer{opacity:0!important;transform:translateZ(0);
+  transition:opacity 2s ease-in-out!important}
+ .hero img.paired-layer{will-change:opacity}
+ html[data-phase="sunset"] img.paired-layer{opacity:.55!important}
+ html[data-phase="night"] img.paired-layer{opacity:1!important}
+ /* lamp glow fades with the photos; no flicker animation on mobile */
+ .lamp-glow,.photo-lamp-glow{opacity:0!important;transition:opacity 2s ease-in-out!important}
+ html[data-phase="sunset"] .lamp-glow{opacity:.35!important}
+ html[data-phase="night"] .lamp-glow{opacity:.6!important}
+ html[data-phase="sunset"] .photo-lamp-glow{opacity:.45!important}
+ html[data-phase="night"] .photo-lamp-glow{opacity:.62!important}
+ .lamp-glow i,.photo-lamp-glow i{animation:none!important}
+ /* logo light mark fades in over the day mark */
+ .logo-clone{opacity:0;transition:opacity 2s ease-in-out}
+ html[data-theme="dark"] .logo-clone{opacity:1}
+ .hero-dots i{transition:width 2s ease-in-out,background-color 2s ease-in-out}
+}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){
+ html.melt-css body,html.melt-css .site-header,html.melt-css .site-footer,
+ html.melt-css .section.alt,html.melt-css .card,html.melt-css .tool-card,
+ html.melt-css .tool-panel,html.melt-css .newsletter,html.melt-css .toc,
+ html.melt-css .plant-of-day,html.melt-css .main-nav,html.melt-css h1,
+ html.melt-css h2,html.melt-css h3,html.melt-css a,html.melt-css .btn,
+ img.paired-layer,.lamp-glow,.photo-lamp-glow,.logo-clone,.hero-dots i{transition:none!important}
+}
