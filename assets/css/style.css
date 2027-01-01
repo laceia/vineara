@@ -606,3 +606,28 @@ html.theme-animating *,html.theme-animating *::before,html.theme-animating *::af
 /* v8 hero rose pergola crop */
 .hero-cinematic .hero-bg{object-position:center 45%}
 @media(max-width:700px){.hero-cinematic .hero-bg{object-position:center 42%}}
+
+/* ===== v9: 4-phase audit fixes (design fit) ===== */
+/* logo must never be re-lit by phase filters */
+html[data-phase] img.logo-mark{filter:none!important}
+/* morning = soft warm sunlight; afternoon = bright neutral daylight (clearly different) */
+html[data-phase="morning"] img{filter:brightness(1.05) saturate(1.06) contrast(1.01) sepia(.07) hue-rotate(-3deg)}
+html[data-phase="afternoon"] img{filter:brightness(1.10) saturate(1.10) contrast(1.03)}
+html[data-phase="morning"] img.paired-photo,html[data-phase="afternoon"] img.paired-photo{filter:none}
+/* sunset = golden hour, not full night: blend day+night photos (lamps half-lit dusk),
+   softer warm filter so it does not go orange */
+html[data-phase="sunset"] img{filter:brightness(1.0) saturate(1.15) contrast(1.04) sepia(.18) hue-rotate(-8deg)}
+html[data-phase="sunset"] img.paired-photo{filter:sepia(.08) saturate(1.06) brightness(1.02)}
+html[data-phase="sunset"] img.paired-layer{opacity:.55}
+html[data-phase="sunset"] .card>a::after,html[data-phase="sunset"] .cat-card::after,html[data-phase="sunset"] .article-hero::after{background:linear-gradient(160deg,rgba(255,165,75,.30),transparent 52%,rgba(110,45,12,.20))}
+/* night = deep blue moonlight but soft: paired photos already carry lamp light,
+   non-paired photos dimmed gently, not crushed blue */
+html[data-phase="night"] img{filter:brightness(.84) saturate(.90) contrast(1.05) hue-rotate(8deg)}
+html[data-phase="night"] img.paired-photo{filter:none}
+html[data-phase="night"] .card>a::after,html[data-phase="night"] .cat-card::after,html[data-phase="night"] .article-hero::after{background:linear-gradient(160deg,rgba(90,130,230,.22),transparent 50%,rgba(2,8,36,.30))}
+/* hero scrim follows phase warmth, text stays readable in all four */
+html[data-phase="morning"] .hero-scrim{background:linear-gradient(90deg,rgba(20,42,14,.66) 0%,rgba(20,42,14,.40) 45%,rgba(20,42,14,.04) 75%),linear-gradient(0deg,rgba(16,34,10,.72) 0%,rgba(16,34,10,0) 40%)}
+html[data-phase="afternoon"] .hero-scrim{background:linear-gradient(90deg,rgba(5,34,18,.68) 0%,rgba(5,34,18,.42) 45%,rgba(5,34,18,.04) 75%),linear-gradient(0deg,rgba(4,26,13,.74) 0%,rgba(4,26,13,0) 40%)}
+@media(max-width:700px){
+ html[data-phase="morning"] .hero-scrim,html[data-phase="afternoon"] .hero-scrim{background:linear-gradient(0deg,rgba(10,30,12,.86) 0%,rgba(10,30,12,.40) 52%,rgba(10,30,12,.06) 78%),linear-gradient(180deg,rgba(10,30,12,.28) 0%,rgba(10,30,12,0) 30%)}
+}

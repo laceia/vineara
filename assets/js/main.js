@@ -27,7 +27,9 @@ document.querySelectorAll('img[data-day][data-night]').forEach(function(img){
   night.setAttribute('decoding','async');
   wrap.appendChild(night);
 });
+var lastPhase=null;
 function apply(phase){
+  var changed=phase!==lastPhase;lastPhase=phase;
   root.setAttribute('data-phase',phase);
   root.setAttribute('data-theme',phase==='night'?'dark':'light');
   var dark=phase==='night';
@@ -37,6 +39,7 @@ function apply(phase){
      Base img always shows the day photo underneath. */
   var cap=document.querySelector('#hero-caption');
   fadeText(cap,{morning:'The Garden Arch \u00B7 Morning Light',afternoon:'The Garden Arch \u00B7 Afternoon Sun',sunset:'The Garden Arch \u00B7 Golden Hour',night:'The Garden Arch \u00B7 Lanterns Lit'}[phase]);
+  var dots=document.querySelectorAll('.hero-dots i');var di={morning:0,afternoon:1,sunset:2,night:3}[phase];dots.forEach(function(d,i){d.classList.toggle('on',i===di);});
   var em=document.querySelector('.hero-cinematic h1 em');
   fadeText(em,(phase==='night'||phase==='sunset')?'by lamplight.':'in sunlight.');
   document.querySelectorAll('.theme-toggle').forEach(function(b){
@@ -46,7 +49,7 @@ function apply(phase){
     if(icon)icon.textContent=dark?'\u2600\uFE0F':'\uD83C\uDF19';
     if(text)text.textContent=dark?'Daylight':'Night garden';
   });
-  if(!firstApply&&!reducedMotion){
+  if(changed&&!firstApply&&!reducedMotion){
     root.classList.add('theme-animating');
     clearTimeout(window.__vinearaThemeTimer);
     window.__vinearaThemeTimer=setTimeout(function(){root.classList.remove('theme-animating');},2700);
