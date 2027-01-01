@@ -29,5 +29,7 @@ swapped by the Day/Night toggle and visitor local time.
 |---|---|---|
 | indoor-plants.jpg | Tuğçe Açıkyürek photo (above) | AI-edited daytime version: floor lamp OFF, bright daylight |
 | indoor-plants-night.jpg | Tuğçe Açıkyürek photo (above) | AI-edited night version: dark room, floor lamp ON glowing warm |
+| garden-day.jpg | Jakob Andersson photo (above) | AI-edited daytime version: same lanterns as night version, visible and OFF, no glow |
+| balcony.jpg | Damir Mijailovic photo (above) | AI-edited daytime version: same string lights as night version, visible and OFF, no glow |
 | balcony-night.jpg | Damir Mijailovic balcony.jpg (above) | AI-edited night version: string lights glowing |
 | garden-night.jpg | Jakob Andersson garden-day.jpg (above) | AI-edited night version: moonlight, lanterns glowing |
